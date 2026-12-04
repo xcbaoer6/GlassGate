@@ -1,0 +1,96 @@
+# 设计令牌 · GlassGate Design Tokens v0.1
+
+> 本文件是全仓唯一数值源头（框定书术语 6）。GTK / Shell 两套 CSS 与全部自绘资产
+> （图标、光标、壁纸）只许引用本表数值，不许在样式文件里散写魔法数。
+> 改风格 = 改本表，再由令牌生成样式；不许反向从 CSS 里倒推。
+
+## 1. 画布与网格（图标）
+
+| 令牌 | 值 | 说明 |
+|---|---|---|
+| `canvas.icon` | 256 × 256 | 图标母版画布，viewBox `0 0 256 256` |
+| `icon.bleed` | 8 px | 图标主体四周最小留白（光学对齐可 ±4） |
+| `icon.keyline` | 圆 Ø208 / 方 208×208 / 横矩形 224×160 / 竖矩形 160×224 | 键线网格（框定书借词 3），四类外形等视觉重量 |
+
+## 2. 圆角（Golden Gate 口径：全系统统一收紧）
+
+| 令牌 | 值 | 用途 |
+|---|---|---|
+| `radius.app-icon` | 57 px @256（= 22.3% 边长） | 应用图标 squircle 圆角，全图标统一，不许逐个即兴 |
+| `radius.window` | 10 px | 窗口圆角（27 增量：由 Tahoe 的 16–20 收紧至 10，全系统一个数） |
+| `radius.popover` | 10 px | 菜单、弹窗、通知，与 window 同值 = 「统一」的字面落实 |
+| `radius.button` | 6 px | 按钮、输入框 |
+| `radius.dock` | 18 px @实尺寸 | Dock 浮层圆角 |
+| `radius.folder-tab` | 6 px @256 | 文件夹凸耳圆角 |
+
+## 3. 玻璃材质（液态玻璃近似层）
+
+| 令牌 | 值 | 说明 |
+|---|---|---|
+| `glass.fill.light` | rgba(246, 246, 250, 0.62) | 浅色玻璃底（顶栏、Dock、侧边栏） |
+| `glass.fill.dark` | rgba(36, 36, 44, 0.55) | 深色玻璃底 |
+| `glass.fill.min-opacity` | 0.55 | 不透明度下限（盲点 1：对比度保底，任何玻璃层不许低于此值） |
+| `glass.blur` | 24 px | 背景模糊半径目标值（Shell 侧由 blur 扩展实现，GTK 侧以半透明纯色近似） |
+| `glass.saturate` | 1.4 | 玻璃层饱和度提升 |
+| `glass.edge.top` | inset 0 1px 0 rgba(255,255,255,0.50) | 顶部高光描边 |
+| `glass.edge.side` | 1px solid rgba(255,255,255,0.18) | 侧边描边（深色下 0.12） |
+| `glass.inner` | inset 0 -12px 24px rgba(10,16,40,0.08) | 玻璃内阴影（下沉感） |
+
+## 4. 色板（锚：深蓝紫壁纸系）
+
+| 令牌 | 值 | 用途 |
+|---|---|---|
+| `color.ink` | #0B1026 | 壁纸深空底、深色玻璃描边基 |
+| `color.indigo` | #2B3A8F | 壁纸渐变中段 |
+| `color.violet` | #6D4AC8 | 壁纸渐变亮段 |
+| `color.magenta` | #B04A9E | 壁纸渐变点缀（≤15% 面积） |
+| `color.accent` | #0A84FF | 系统强调蓝（链接、选中、进度） |
+| `color.accent.top` | #5AC8FA | 强调蓝渐变顶（图标内蓝面积的统一光源方向） |
+| `color.label` | #1D1D1F | 浅色底主文字 |
+| `color.label.secondary` | rgba(60,60,67,0.60) | 浅色底次级文字 |
+| `color.success` | #30D158 | 状态绿 |
+| `color.warning` | #FFD60A | 状态黄 |
+| `color.danger` | #FF453A | 状态红（信号灯组与 danger 同源） |
+
+## 5. 图标内部渐变与高光（光源：正上方）
+
+| 令牌 | 值 | 说明 |
+|---|---|---|
+| `icon.gradient.angle` | 180°（正上 → 正下） | 全部图标主体渐变统一方向，不许斜向 |
+| `icon.gloss` | 线性 white 0.38 → 0，止于 45% 高度 | 图标上半的玻璃高光层 |
+| `icon.inner-line` | inset 0 1px 0 rgba(255,255,255,0.35) | 图标内顶高光线 |
+| `icon.folder.front` | #6FD3FF → #1293E8 | 文件夹前脸（自有蓝，不抄苹果原色值） |
+| `icon.folder.back` | #4FB6F5 → #0E7CD6 | 文件夹后背（比前脸深一档） |
+| `icon.face.base` | #FFD60A → #FF9F0A | 笑脸底（黄 → 橙） |
+| `icon.gear.base` | #C7C7CC → #8E8E93 | 设置齿轮（银灰金属） |
+| `icon.compass.base` | #FFFFFF → #E8F1FC | 浏览器罗盘盘面 |
+| `icon.terminal.base` | rgba(28,28,34,0.92) → rgba(16,16,22,0.96) | 终端深色玻璃 |
+
+## 6. 阴影层级
+
+| 令牌 | 值 | 用途 |
+|---|---|---|
+| `shadow.1` | 0 1px 2px rgba(0,0,0,0.18) | 按钮、卡片贴面 |
+| `shadow.2` | 0 4px 12px rgba(10,16,40,0.22) | 图标在浅色底上的落影 @256 母版 |
+| `shadow.3` | 0 12px 32px rgba(10,16,40,0.30) | Dock、弹窗浮层 |
+| `shadow.window.active` | 0 16px 48px rgba(10,16,40,0.35) | 活动窗口（27 增量：与非活动拉开差距） |
+| `shadow.window.inactive` | 0 4px 16px rgba(10,16,40,0.18) | 非活动窗口 |
+
+## 7. 光学尺寸（小尺寸简化规则，框定书借词 2）
+
+| 档位 | 规则 |
+|---|---|
+| 256 / 128 | 母版全细节：高光、内阴影、渐变层次全开 |
+| 64 / 48 | 删内阴影，描边加粗至母版 1.25×，高光保留 |
+| 32 | 只留主体轮廓 + 一层渐变 + 符号本体；符号线宽 ≥ 14 px @256 等效 |
+| 16 | 单独过目档：符号线宽 ≥ 22 px @256 等效，删一切装饰，底形可实心化 |
+
+## 8. 间距与顶栏/Dock（Shell 侧引用）
+
+| 令牌 | 值 |
+|---|---|
+| `shell.topbar.height` | 34 px |
+| `dock.icon.size` | 48 px（样张验收档） |
+| `dock.padding` | 8 px |
+| `dock.gap` | 6 px |
+| `space.unit` | 4 px（全部间距取其整数倍） |

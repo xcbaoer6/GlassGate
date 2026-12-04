@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- GlassGate original icon: org.gnome.Calendar (calendar [16px simplified: bold solid shapes, no decoration]). Tokens: canvas.icon 256, radius.app-icon 57@256, icon.gradient.angle 180, icon.gloss white .38->0 @45%, icon.inner-line rgba(255,255,255,.35). Original drawing by the GlassGate project (GPL-3.0); drawn from scratch, not copied from Apple or any vendor asset. -->
+  <rect x="32" y="36" width="192" height="196" rx="24" fill="#FFFFFF"/>
+  <rect x="32" y="36" width="192" height="196" rx="24" fill="none" stroke="#D8DEE8" stroke-width="6"/>
+  <path d="M32 60 Q32 36 56 36 H200 Q224 36 224 60 V92 H32 Z" fill="#DE2A1E"/>
+  <rect x="86" y="122" width="84" height="76" rx="10" fill="#1D1D1F"/>
+</svg>

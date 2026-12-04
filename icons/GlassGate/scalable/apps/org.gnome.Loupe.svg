@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- GlassGate original icon: org.gnome.Loupe (picture frame with magnifier). Tokens: canvas.icon 256, radius.app-icon 57@256, icon.gradient.angle 180, icon.gloss white .38->0 @45%, icon.inner-line rgba(255,255,255,.35). Original drawing by the GlassGate project (GPL-3.0); drawn from scratch, not copied from Apple or any vendor asset. -->
+  <defs>
+    <linearGradient id="base" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F6FA"/><stop offset="1" stop-color="#D8E0EC"/></linearGradient>
+    <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.38"/><stop offset="0.45" stop-color="#FFFFFF" stop-opacity="0.0"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
+    <clipPath id="clip"><rect x="28" y="28" width="200" height="200" rx="57"/></clipPath>
+    <linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FD8FF"/><stop offset="1" stop-color="#DFF4FF"/></linearGradient>
+  </defs>
+  <rect x="28" y="28" width="200" height="200" rx="57" fill="url(#base)"/>
+  <g clip-path="url(#clip)"><rect x="28" y="28" width="200" height="96" fill="url(#gloss)"/></g>
+  <rect x="48" y="46" width="140" height="118" rx="10" fill="url(#sky2)"/>
+  <circle cx="82" cy="76" r="11" fill="#FF9F0A"/>
+  <path d="M48 164 L104 92 L140 140 L158 118 L188 150 L188 164 Z" fill="#1E9E46"/>
+  <circle cx="166" cy="168" r="37" fill="#FFFFFF" fill-opacity="0.30" stroke="#3A3A3C" stroke-width="10"/>
+  <line x1="192" y1="194" x2="216" y2="218" stroke="#3A3A3C" stroke-width="15" stroke-linecap="round"/>
+  <path d="M70 30.5 H186" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round"/>
+</svg>

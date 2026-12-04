@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- GlassGate original icon. Tokens: canvas.icon 256, radius.app-icon 57@256, icon.gradient.angle 180deg, icon.gloss white .38->0@45%, icon.inner-line white .35, no baked shadow. Ideation only: orange fox arc embracing a blue globe; not a tracing of any official logo. -->
+  <defs>
+    <linearGradient id="base" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5AC8FA"/><stop offset="1" stop-color="#0A5CFF"/></linearGradient>
+    <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.38"/><stop offset="0.45" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
+    <clipPath id="clip"><rect x="28" y="28" width="200" height="200" rx="57"/></clipPath>
+    
+  </defs>
+  <rect x="28" y="28" width="200" height="200" rx="57" fill="url(#base)"/>
+  
+  <circle cx="128" cy="134" r="62" fill="#1B6FE0"/>
+  <path d="M78 118 Q110 84 150 92 Q120 104 104 128 Q88 152 92 176 Q70 150 78 118Z" fill="#BFE3FF" opacity="0.55"/>
+  <path d="M188 62 Q150 44 108 62 Q70 78 62 118 Q58 150 78 176 Q66 132 92 104 Q118 76 158 80 Q140 92 134 108 Q168 96 188 62Z" fill="#FF9500"/>
+  <path d="M188 62 Q196 96 182 128 Q168 162 138 178 Q176 138 188 96 Q192 76 188 62Z" fill="#FF6A00"/>
+  <circle cx="168" cy="70" r="10" fill="#FF9500"/>
+  <g clip-path="url(#clip)"><rect x="28" y="28" width="200" height="96" fill="url(#gloss)"/></g>
+  <path d="M85 29.5 H171" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round"/>
+</svg>

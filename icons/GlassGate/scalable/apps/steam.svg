@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- GlassGate original icon. Tokens: canvas.icon 256, radius.app-icon 57@256, icon.gradient.angle 180deg, icon.gloss white .38->0@45%, icon.inner-line white .35, no baked shadow. Ideation only: mechanical arm / piston circles; not a tracing. -->
+  <defs>
+    <linearGradient id="base" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A475E"/><stop offset="1" stop-color="#171A21"/></linearGradient>
+    <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.38"/><stop offset="0.45" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
+    <clipPath id="clip"><rect x="28" y="28" width="200" height="200" rx="57"/></clipPath>
+    
+  </defs>
+  <rect x="28" y="28" width="200" height="200" rx="57" fill="url(#base)"/>
+  
+  <circle cx="96" cy="160" r="30" fill="none" stroke="#FFFFFF" stroke-width="13"/>
+  <circle cx="96" cy="160" r="10" fill="#FFFFFF"/>
+  <path d="M112 142 L168 86" stroke="#FFFFFF" stroke-width="16" stroke-linecap="round"/>
+  <circle cx="176" cy="78" r="26" fill="none" stroke="#FFFFFF" stroke-width="12"/>
+  <circle cx="176" cy="78" r="8" fill="#FFFFFF"/>
+  <g clip-path="url(#clip)"><rect x="28" y="28" width="200" height="96" fill="url(#gloss)"/></g>
+  <path d="M85 29.5 H171" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round"/>
+</svg>

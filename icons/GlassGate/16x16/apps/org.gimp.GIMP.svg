@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- GlassGate 16px simplified. Tokens: canvas.icon 256, radius.app-icon 57, icon.gradient.angle 180deg, optical-size 16 rule: bold strokes >=22px equiv, no decoration. Ideation only, simplified. -->
+  <defs><linearGradient id="base" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A68B5B"/><stop offset="1" stop-color="#A68B5B"/></linearGradient></defs>
+  <rect x="16" y="16" width="224" height="224" rx="57" fill="url(#base)"/>
+  <ellipse cx="128" cy="130" rx="76" ry="66" fill="#C9B18C"/><circle cx="102" cy="118" r="13" fill="#1D1D1F"/><circle cx="154" cy="118" r="13" fill="#1D1D1F"/><ellipse cx="128" cy="152" rx="16" ry="11" fill="#5B4632"/><path d="M170 162 L210 202" stroke="#0A84FF" stroke-width="22" stroke-linecap="round"/>
+</svg>

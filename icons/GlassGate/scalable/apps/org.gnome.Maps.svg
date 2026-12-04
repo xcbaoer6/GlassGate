@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- GlassGate original icon: org.gnome.Maps (folded map with location pin). Tokens: canvas.icon 256, radius.app-icon 57@256, icon.gradient.angle 180, icon.gloss white .38->0 @45%, icon.inner-line rgba(255,255,255,.35). Original drawing by the GlassGate project (GPL-3.0); drawn from scratch, not copied from Apple or any vendor asset. -->
+  <defs>
+    <linearGradient id="base" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient>
+    <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.38"/><stop offset="0.45" stop-color="#FFFFFF" stop-opacity="0.0"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
+    <clipPath id="clip"><rect x="28" y="28" width="200" height="200" rx="57"/></clipPath>
+  </defs>
+  <rect x="28" y="28" width="200" height="200" rx="57" fill="url(#base)"/>
+  <g clip-path="url(#clip)"><rect x="28" y="28" width="200" height="96" fill="url(#gloss)"/></g>
+  <g clip-path="url(#clip)">
+    <polygon points="28,28 98,28 86,228 28,228" fill="#A9DB92"/>
+    <polygon points="98,28 162,28 174,228 86,228" fill="#F6E7B2"/>
+    <polygon points="162,28 228,28 228,228 174,228" fill="#A9DB92"/>
+    <path d="M28 168 Q90 140 130 168 T228 158" fill="none" stroke="#FFFFFF" stroke-width="11"/>
+    <path d="M40 228 Q70 160 60 96" fill="none" stroke="#7EC3F2" stroke-width="9"/>
+    <line x1="98" y1="28" x2="86" y2="228" stroke="#000000" stroke-opacity="0.10" stroke-width="3"/>
+    <line x1="162" y1="28" x2="174" y2="228" stroke="#000000" stroke-opacity="0.10" stroke-width="3"/></g>
+  <path d="M150 58 C172 58 186 72 186 92 C186 116 150 148 150 148 C150 148 114 116 114 92 C114 72 128 58 150 58 Z" fill="#FF453A"/>
+  <circle cx="150" cy="93" r="13" fill="#FFFFFF"/>
+  <path d="M70 30.5 H186" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round"/>
+</svg>

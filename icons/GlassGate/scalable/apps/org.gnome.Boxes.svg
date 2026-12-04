@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- GlassGate original icon: org.gnome.Boxes (storage / VM box). Tokens: canvas.icon 256, radius.app-icon 57@256, icon.gradient.angle 180, icon.gloss white .38->0 @45%, icon.inner-line rgba(255,255,255,.35). Original drawing by the GlassGate project (GPL-3.0); drawn from scratch, not copied from Apple or any vendor asset. -->
+  <polygon points="128,50 198,86 128,122 58,86" fill="#F4BC66"/>
+  <polygon points="58,86 128,122 128,206 58,170" fill="#DE9A3D"/>
+  <polygon points="128,122 198,86 198,170 128,206" fill="#C9852E"/>
+  <polygon points="128,50 198,86 186,94 128,64 70,94 58,86" fill="#FFFFFF" opacity="0.30"/>
+  <line x1="128" y1="122" x2="128" y2="206" stroke="#A96F22" stroke-width="4"/>
+</svg>

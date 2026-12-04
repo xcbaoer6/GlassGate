@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- GlassGate original icon. Tokens: canvas.icon 256, radius.app-icon 57@256, icon.gradient.angle 180deg, icon.gloss white .38->0@45%, icon.inner-line white .35, no baked shadow. Original chat-bubble icon for a chat client. -->
+  <defs>
+    <linearGradient id="base" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7AC74F"/><stop offset="1" stop-color="#2E7D32"/></linearGradient>
+    <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.38"/><stop offset="0.45" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
+    <clipPath id="clip"><rect x="28" y="28" width="200" height="200" rx="57"/></clipPath>
+    
+  </defs>
+  <rect x="28" y="28" width="200" height="200" rx="57" fill="url(#base)"/>
+  
+  <path d="M52 70 H168 Q184 70 184 86 V140 Q184 156 168 156 H104 L72 184 V156 Q52 156 52 140Z" fill="#FFFFFF"/>
+  <circle cx="88" cy="112" r="9" fill="#2E7D32"/><circle cx="118" cy="112" r="9" fill="#2E7D32"/><circle cx="148" cy="112" r="9" fill="#2E7D32"/>
+  <path d="M150 164 Q190 164 196 132" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" opacity="0.6"/>
+  <g clip-path="url(#clip)"><rect x="28" y="28" width="200" height="96" fill="url(#gloss)"/></g>
+  <path d="M85 29.5 H171" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- GlassGate original icon: org.gnome.Nautilus (file manager: smiling file cabinet). Tokens: canvas.icon 256, radius.app-icon 57@256, icon.gradient.angle 180, icon.gloss white .38->0 @45%, icon.inner-line rgba(255,255,255,.35). Original drawing by the GlassGate project (GPL-3.0); drawn from scratch, not copied from Apple or any vendor asset. -->
+  <defs>
+    <linearGradient id="cab" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5AC8FA"/><stop offset="1" stop-color="#0A84FF"/></linearGradient>
+    <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.38"/><stop offset="0.45" stop-color="#FFFFFF" stop-opacity="0.0"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
+    <clipPath id="cabclip"><rect x="54" y="30" width="148" height="196" rx="18"/></clipPath>
+  </defs>
+  <rect x="54" y="30" width="148" height="196" rx="18" fill="url(#cab)"/>
+  <g clip-path="url(#cabclip)"><rect x="54" y="30" width="148" height="88" fill="url(#gloss)"/></g>
+  <line x1="54" y1="98" x2="202" y2="98" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="3"/>
+  <line x1="54" y1="162" x2="202" y2="162" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="3"/>
+  <!-- smile on the top drawer: same family as the face sample, new drawing -->
+  <circle cx="106" cy="58" r="6.5" fill="#FFFFFF"/>
+  <circle cx="150" cy="58" r="6.5" fill="#FFFFFF"/>
+  <path d="M108 72 Q128 88 148 72" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>
+  <rect x="104" y="122" width="48" height="11" rx="5.5" fill="#FFFFFF" opacity="0.92"/>
+  <rect x="104" y="186" width="48" height="11" rx="5.5" fill="#FFFFFF" opacity="0.92"/>
+  <path d="M76 32.5 H180" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round"/>
+</svg>

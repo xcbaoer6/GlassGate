@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- GlassGate original icon: org.gnome.TextEditor (text editor: paper and pencil). Tokens: canvas.icon 256, radius.app-icon 57@256, icon.gradient.angle 180, icon.gloss white .38->0 @45%, icon.inner-line rgba(255,255,255,.35). Original drawing by the GlassGate project (GPL-3.0); drawn from scratch, not copied from Apple or any vendor asset. -->
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E7ECF2"/></linearGradient>
+    <linearGradient id="pencil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB340"/><stop offset="1" stop-color="#FF7A00"/></linearGradient>
+  </defs>
+  <rect x="60" y="26" width="136" height="204" rx="10" fill="url(#paper)"/>
+  <path d="M164 26 H186 Q196 26 196 36 V58 Z" fill="#C7D3E0"/>
+  <g stroke="#AEC0D4" stroke-width="9" stroke-linecap="round">
+    <line x1="80" y1="86" x2="168" y2="86"/><line x1="80" y1="116" x2="176" y2="116"/>
+    <line x1="80" y1="146" x2="150" y2="146"/></g>
+  <g transform="rotate(32 176 168)">
+    <rect x="165" y="104" width="22" height="104" rx="4" fill="url(#pencil)"/>
+    <path d="M165 208 L176 232 L187 208 Z" fill="#F6D9B8"/>
+    <path d="M171.5 222 L176 232 L180.5 222 Z" fill="#3A3A3C"/>
+    <rect x="165" y="104" width="22" height="13" rx="4" fill="#FF8FAB"/></g>
+</svg>

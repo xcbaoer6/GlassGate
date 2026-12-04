@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- GlassGate original icon: org.gnome.Builder (code window with wrench). Tokens: canvas.icon 256, radius.app-icon 57@256, icon.gradient.angle 180, icon.gloss white .38->0 @45%, icon.inner-line rgba(255,255,255,.35). Original drawing by the GlassGate project (GPL-3.0); drawn from scratch, not copied from Apple or any vendor asset. -->
+  <defs>
+    <linearGradient id="base" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#39404E"/><stop offset="1" stop-color="#20242E"/></linearGradient>
+    <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.38"/><stop offset="0.45" stop-color="#FFFFFF" stop-opacity="0.0"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
+    <clipPath id="winclip"><rect x="34" y="46" width="188" height="164" rx="14"/></clipPath>
+  </defs>
+  <rect x="34" y="46" width="188" height="164" rx="14" fill="url(#base)"/>
+  <g clip-path="url(#winclip)"><rect x="34" y="46" width="188" height="72" fill="url(#gloss)"/></g>
+  <g><circle cx="56" cy="66" r="7" fill="#FF5F57"/><circle cx="78" cy="66" r="7" fill="#FEBC2E"/><circle cx="100" cy="66" r="7" fill="#28C840"/></g>
+  <rect x="58" y="94" width="62" height="11" rx="5.5" fill="#5AC8FA"/>
+  <rect x="58" y="94" width="38" height="11" rx="5.5" fill="#30D158"/>
+  <rect x="58" y="118" width="52" height="11" rx="5.5" fill="#FF9F0A"/>
+  <rect x="58" y="118" width="30" height="11" rx="5.5" fill="#C7C7CC"/>
+  <rect x="58" y="142" width="46" height="11" rx="5.5" fill="#FC6A85"/>
+  <g transform="rotate(45 190 172)"><rect x="182" y="150" width="16" height="56" rx="8" fill="#E8E8ED"/></g>
+  <circle cx="172" cy="150" r="16" fill="#E8E8ED"/>
+  <polygon points="172,150 191,129 199,137 185,157" fill="#262B35"/>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- GlassGate original icon: org.gnome.Snapshot (camera). Tokens: canvas.icon 256, radius.app-icon 57@256, icon.gradient.angle 180, icon.gloss white .38->0 @45%, icon.inner-line rgba(255,255,255,.35). Original drawing by the GlassGate project (GPL-3.0); drawn from scratch, not copied from Apple or any vendor asset. -->
+  <defs>
+    <linearGradient id="base" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#74747C"/><stop offset="1" stop-color="#3A3A3E"/></linearGradient>
+    <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.38"/><stop offset="0.45" stop-color="#FFFFFF" stop-opacity="0.0"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
+    <linearGradient id="lens" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3D5AFE"/><stop offset="1" stop-color="#101C4E"/></linearGradient>
+    <clipPath id="camclip"><rect x="30" y="72" width="196" height="122" rx="19"/></clipPath>
+  </defs>
+  <rect x="100" y="54" width="56" height="22" rx="7" fill="url(#base)"/>
+  <rect x="30" y="72" width="196" height="122" rx="19" fill="url(#base)"/>
+  <g clip-path="url(#camclip)"><rect x="30" y="72" width="196" height="54" fill="url(#gloss)"/></g>
+  <circle cx="128" cy="133" r="41" fill="#17171D"/>
+  <circle cx="128" cy="133" r="41" fill="none" stroke="#C7C7CC" stroke-width="6"/>
+  <circle cx="128" cy="133" r="22" fill="url(#lens)"/>
+  <circle cx="120" cy="124" r="6" fill="#FFFFFF" opacity="0.85"/>
+  <circle cx="193" cy="99" r="8" fill="#FFD60A"/>
+  <circle cx="62" cy="99" r="7" fill="#FF453A"/>
+  <path d="M56 74.5 H150" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round"/>
+</svg>

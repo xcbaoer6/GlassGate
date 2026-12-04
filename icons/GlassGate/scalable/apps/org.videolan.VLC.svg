@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- GlassGate original icon. Tokens: canvas.icon 256, radius.app-icon 57@256, icon.gradient.angle 180deg, icon.gloss white .38->0@45%, icon.inner-line white .35, no baked shadow. Ideation only: generic traffic cone; not a tracing of any official artwork. -->
+  <defs>
+    <linearGradient id="base" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFAA33"/><stop offset="1" stop-color="#FF6A00"/></linearGradient>
+    <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.38"/><stop offset="0.45" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
+    <clipPath id="clip"><rect x="28" y="28" width="200" height="200" rx="57"/></clipPath>
+    
+  </defs>
+  <rect x="28" y="28" width="200" height="200" rx="57" fill="url(#base)"/>
+  
+  <path d="M104 56 H152 L168 150 H88Z" fill="#FF7A00"/>
+  <path d="M96 108 H160 L166 138 H90Z" fill="#FFFFFF"/>
+  <path d="M110 56 H146 L152 84 H104Z" fill="#FFFFFF" opacity="0.9"/>
+  <ellipse cx="128" cy="172" rx="58" ry="14" fill="#D35400"/>
+  <ellipse cx="128" cy="166" rx="58" ry="14" fill="#FF9500"/>
+  <g clip-path="url(#clip)"><rect x="28" y="28" width="200" height="96" fill="url(#gloss)"/></g>
+  <path d="M85 29.5 H171" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- GlassGate 16px simplified. Tokens: canvas.icon 256, radius.app-icon 57, icon.gradient.angle 180deg, optical-size 16 rule: bold strokes >=22px equiv, no decoration. Ideation only, simplified. -->
+  <defs><linearGradient id="base" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B5ED7"/><stop offset="1" stop-color="#0B5ED7"/></linearGradient></defs>
+  <rect x="16" y="16" width="224" height="224" rx="57" fill="url(#base)"/>
+  <polyline points="110,84 58,128 110,172" fill="none" stroke="#FFFFFF" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/><polyline points="146,84 198,128 146,172" fill="none" stroke="#FFFFFF" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

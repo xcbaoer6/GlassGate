@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- GlassGate original icon: org.gnome.Calculator (calculator [16px simplified: bold solid shapes, no decoration]). Tokens: canvas.icon 256, radius.app-icon 57@256, icon.gradient.angle 180, icon.gloss white .38->0 @45%, icon.inner-line rgba(255,255,255,.35). Original drawing by the GlassGate project (GPL-3.0); drawn from scratch, not copied from Apple or any vendor asset. -->
+  <rect x="40" y="20" width="176" height="216" rx="28" fill="#2C2C30"/>
+  <rect x="64" y="44" width="128" height="48" rx="10" fill="#EAF7E2"/>
+  <g fill="#FFFFFF"><circle cx="88" cy="136" r="17"/><circle cx="128" cy="136" r="17"/><circle cx="168" cy="136" r="17" fill="#FF9F0A"/>
+  <circle cx="88" cy="184" r="17"/><circle cx="128" cy="184" r="17"/><circle cx="168" cy="184" r="17" fill="#FF9F0A"/></g>
+</svg>

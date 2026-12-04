@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- GlassGate original icon: org.gnome.Photos (photos [16px simplified: bold solid shapes, no decoration]). Tokens: canvas.icon 256, radius.app-icon 57@256, icon.gradient.angle 180, icon.gloss white .38->0 @45%, icon.inner-line rgba(255,255,255,.35). Original drawing by the GlassGate project (GPL-3.0); drawn from scratch, not copied from Apple or any vendor asset. -->
+  <rect x="28" y="28" width="200" height="200" rx="30" fill="#FFFFFF"/>
+  <rect x="28" y="28" width="200" height="200" rx="30" fill="none" stroke="#D8DEE8" stroke-width="6"/>
+  <circle cx="82" cy="80" r="20" fill="#FF9F0A"/>
+  <path d="M36 216 L118 104 L196 216 Z" fill="#1E9E46"/>
+  <path d="M120 216 L178 132 L220 190 L220 216 Z" fill="#0A84FF"/>
+</svg>

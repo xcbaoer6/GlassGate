@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- GlassGate original icon: org.gnome.Videos (film strip with play triangle). Tokens: canvas.icon 256, radius.app-icon 57@256, icon.gradient.angle 180, icon.gloss white .38->0 @45%, icon.inner-line rgba(255,255,255,.35). Original drawing by the GlassGate project (GPL-3.0); drawn from scratch, not copied from Apple or any vendor asset. -->
+  <defs>
+    <linearGradient id="base" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E7BD8"/><stop offset="1" stop-color="#5A3EAD"/></linearGradient>
+    <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.38"/><stop offset="0.45" stop-color="#FFFFFF" stop-opacity="0.0"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
+    <clipPath id="clip"><rect x="28" y="28" width="200" height="200" rx="57"/></clipPath>
+  </defs>
+  <rect x="28" y="28" width="200" height="200" rx="57" fill="url(#base)"/>
+  <g clip-path="url(#clip)"><rect x="28" y="28" width="200" height="96" fill="url(#gloss)"/></g>
+  <rect x="42" y="62" width="172" height="132" rx="12" fill="#26262E"/>
+  <rect x="56" y="80" width="13" height="17" rx="3" fill="#E8E8ED" opacity="0.85"/>
+  <rect x="187" y="80" width="13" height="17" rx="3" fill="#E8E8ED" opacity="0.85"/>
+  <rect x="56" y="108" width="13" height="17" rx="3" fill="#E8E8ED" opacity="0.85"/>
+  <rect x="187" y="108" width="13" height="17" rx="3" fill="#E8E8ED" opacity="0.85"/>
+  <rect x="56" y="136" width="13" height="17" rx="3" fill="#E8E8ED" opacity="0.85"/>
+  <rect x="187" y="136" width="13" height="17" rx="3" fill="#E8E8ED" opacity="0.85"/>
+  <rect x="56" y="164" width="13" height="17" rx="3" fill="#E8E8ED" opacity="0.85"/>
+  <rect x="187" y="164" width="13" height="17" rx="3" fill="#E8E8ED" opacity="0.85"/>
+  <path d="M110 94 L172 128 L110 162 Z" fill="#FF453A"/>
+  <path d="M70 30.5 H186" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- GlassGate sample: terminal (dark glass + prompt). Tokens: icon.terminal.base, color.success, radius.app-icon 57 -->
+  <defs>
+    <linearGradient id="base" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1C1C22" stop-opacity="0.92"/>
+      <stop offset="1" stop-color="#101016" stop-opacity="0.96"/>
+    </linearGradient>
+    <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="0.45" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="clip"><rect x="28" y="28" width="200" height="200" rx="57"/></clipPath>
+  </defs>
+  <rect x="28" y="28" width="200" height="200" rx="57" fill="url(#base)"/>
+  <g clip-path="url(#clip)">
+    <rect x="28" y="28" width="200" height="96" fill="url(#gloss)"/>
+    <!-- faint scan rows -->
+    <g stroke="#FFFFFF" stroke-opacity="0.045" stroke-width="3">
+      <line x1="28" y1="76" x2="228" y2="76"/>
+      <line x1="28" y1="112" x2="228" y2="112"/>
+      <line x1="28" y1="148" x2="228" y2="148"/>
+      <line x1="28" y1="184" x2="228" y2="184"/>
+    </g>
+  </g>
+  <!-- prompt: >_ -->
+  <polyline points="76,88 116,126 76,164" fill="none" stroke="#30D158" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="126" y1="166" x2="178" y2="166" stroke="#E8E8ED" stroke-width="15" stroke-linecap="round"/>
+  <!-- glass edge (token glass.edge.side) -->
+  <rect x="28.5" y="28.5" width="199" height="199" rx="56.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.18"/>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- GlassGate original icon. Tokens: canvas.icon 256, radius.app-icon 57@256, icon.gradient.angle 180deg, icon.gloss white .38->0@45%, icon.inner-line white .35, no baked shadow. Ideation only: generic animal head holding a paintbrush; simplified, not a tracing. -->
+  <defs>
+    <linearGradient id="base" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D8C7A8"/><stop offset="1" stop-color="#A68B5B"/></linearGradient>
+    <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.38"/><stop offset="0.45" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
+    <clipPath id="clip"><rect x="28" y="28" width="200" height="200" rx="57"/></clipPath>
+    
+  </defs>
+  <rect x="28" y="28" width="200" height="200" rx="57" fill="url(#base)"/>
+  
+  <circle cx="88" cy="76" r="18" fill="#8A6D3B"/><circle cx="168" cy="76" r="18" fill="#8A6D3B"/>
+  <ellipse cx="128" cy="128" rx="58" ry="52" fill="#C9B18C"/>
+  <ellipse cx="128" cy="150" rx="28" ry="20" fill="#EFE3CC"/>
+  <circle cx="106" cy="118" r="9" fill="#1D1D1F"/><circle cx="150" cy="118" r="9" fill="#1D1D1F"/>
+  <ellipse cx="128" cy="142" rx="10" ry="7" fill="#5B4632"/>
+  <path d="M168 158 L206 196" stroke="#0A84FF" stroke-width="14" stroke-linecap="round"/><path d="M206 196 L218 184 L196 184Z" fill="#FF9500"/>
+  <g clip-path="url(#clip)"><rect x="28" y="28" width="200" height="96" fill="url(#gloss)"/></g>
+  <path d="M85 29.5 H171" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- GlassGate original icon: org.gnome.Nautilus (file manager [16px simplified: bold solid shapes, no decoration]). Tokens: canvas.icon 256, radius.app-icon 57@256, icon.gradient.angle 180, icon.gloss white .38->0 @45%, icon.inner-line rgba(255,255,255,.35). Original drawing by the GlassGate project (GPL-3.0); drawn from scratch, not copied from Apple or any vendor asset. -->
+  <rect x="36" y="24" width="184" height="208" rx="26" fill="#0A84FF"/>
+  <circle cx="102" cy="76" r="11" fill="#FFFFFF"/><circle cx="154" cy="76" r="11" fill="#FFFFFF"/>
+  <path d="M100 102 Q128 126 156 102" fill="none" stroke="#FFFFFF" stroke-width="15" stroke-linecap="round"/>
+  <rect x="84" y="162" width="88" height="24" rx="12" fill="#FFFFFF"/>
+</svg>

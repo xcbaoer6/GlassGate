@@ -152,6 +152,15 @@
 | `surface.raised.dark` | #2E2E38 | `glass.fill.dark.solid` #24242C | 实色玻璃底明度上抬一档（46,46,56） | GTK 深色卡片/凸起面（card、thumbnail、弹层、infobar）；rgba(46,46,56,*) 为其实色 RGB 的 alpha 档 |
 | `color.danger.pressed` | #D70015 | `color.danger` #FF453A | danger 按压态：明度/饱和向深红收一档 | Shell 窗口关闭按钮 :active、截图录制按钮 :active |
 | `color.warning.orange` | #FF9F0A | `icon.face.base` 终点 #FF9F0A | 图标令牌跨域复用（同一值、同一「警示橙」语义） | Shell 顶栏录屏/隐私指示点、结束会话与 polkit 警告文字 |
+| `titlebutton.close.hover` | #D9514A | `titlebutton.close` #FF5F57 | 同色加深一档：每通道 ×0.85 取整（255→217 / 95→81 / 87→74） | GTK 信号灯关窗钮 :hover 圆盘 |
+| `titlebutton.close.pressed` | #B8453F | `titlebutton.close.hover` #D9514A | 再加深一档：每通道 ×0.85 取整（217→184 / 81→69 / 74→63） | GTK 信号灯关窗钮 :active 圆盘 |
+| `titlebutton.minimize.hover` | #D8A027 | `titlebutton.minimize` #FEBC2E | 同色加深一档：每通道 ×0.85 取整（254→216 / 188→160 / 46→39） | GTK 信号灯最小化钮 :hover 圆盘 |
+| `titlebutton.minimize.pressed` | #B88821 | `titlebutton.minimize.hover` #D8A027 | 再加深一档：每通道 ×0.85 取整（216→184 / 160→136 / 39→33） | GTK 信号灯最小化钮 :active 圆盘 |
+| `titlebutton.maximize.hover` | #22AA36 | `titlebutton.maximize` #28C840 | 同色加深一档：每通道 ×0.85 取整（40→34 / 200→170 / 64→54） | GTK 信号灯最大化钮 :hover 圆盘 |
+| `titlebutton.maximize.pressed` | #1D902E | `titlebutton.maximize.hover` #22AA36 | 再加深一档：每通道 ×0.85 取整（34→29 / 170→144 / 54→46） | GTK 信号灯最大化钮 :active 圆盘 |
+| `titlebutton.ring` | rgba(0,0,0,0.18) | `color.black` | black 本体取 alpha 0.18（backdrop 态取 0.12） | GTK 信号灯圆盘外 1px 同色系深色描边（径向渐变外圈） |
+| `sidebar.selection.light` | rgba(29,29,31,0.10) | `color.label` #1D1D1F | label RGB 取 alpha 0.10（《保真清单》§4：浅色选中高亮为黑 8–10% 级柔和灰） | GTK 浅色侧边栏选中行底 |
+| `sidebar.selection.dark` | rgba(255,255,255,0.15) | `color.white` | white 本体取 alpha 0.15（§7：深色选中高亮为白 20% 级，GTK 侧取 0.15 防与内容区同亮） | GTK 深色侧边栏选中行底 |
 
 已归并回令牌的旧值（不再登记、CSS 中已清除）：#3395FF（hover 蓝）→
 `color.accent.top` #5AC8FA；#0070E0（active 蓝）→ `color.accent` #0A84FF；

@@ -8,6 +8,8 @@
  *   radius.window 10px / radius.popover 10px / radius.button 6px
  *   glass.fill.light rgba(246,246,250,0.62) / glass.fill.dark rgba(36,36,44,0.55)
  *   accent #0A84FF / accent.top #5AC8FA / label #1D1D1F
+ *   titlebutton close #FF5F57 / minimize #FEBC2E / maximize #28C840
+ *   (Part 2: traffic lights, see the window-controls section)
  *   shadow.window.active 0 16px 48px rgba(10,16,40,0.35)
  *   shadow.window.inactive 0 4px 16px rgba(10,16,40,0.18)
  * Derived values (computed from tokens, listed in the build report):
@@ -38,15 +40,15 @@
 @define-color window_fg_color #1D1D1F;
 @define-color view_bg_color #FFFFFF;
 @define-color view_fg_color #1D1D1F;
-@define-color headerbar_bg_color rgba(246,246,250,0.62);
+@define-color headerbar_bg_color #F6F6FA;
 @define-color headerbar_fg_color #1D1D1F;
 @define-color headerbar_border_color rgba(29,29,31,0.12);
-@define-color headerbar_backdrop_color #F6F6FA;
+@define-color headerbar_backdrop_color #ECECF0;
 @define-color headerbar_shade_color rgba(29,29,31,0.12);
 @define-color headerbar_darker_shade_color rgba(29,29,31,0.22);
-@define-color sidebar_bg_color rgba(246,246,250,0.62);
+@define-color sidebar_bg_color #F6F6FA;
 @define-color sidebar_fg_color #1D1D1F;
-@define-color sidebar_backdrop_color #F6F6FA;
+@define-color sidebar_backdrop_color #ECECF0;
 @define-color sidebar_shade_color rgba(29,29,31,0.12);
 @define-color sidebar_border_color rgba(29,29,31,0.12);
 @define-color secondary_sidebar_bg_color #FFFFFF;
@@ -335,14 +337,14 @@ headerbar {
   min-height: 40px;
   padding: 0 8px;
   color: #1D1D1F;
-  background-color: rgba(246,246,250,0.62);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.50);
-  border-bottom: 1px solid rgba(29,29,31,0.12);
+  background-color: #F6F6FA; /* glass.fill.light.solid: unified toolbar -- same solid as the window base, no separator line under it */
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.50); /* glass.edge.top */
+  border-bottom: none;
   border-top-left-radius: 10px; /* radius.window */
   border-top-right-radius: 10px;
 }
 headerbar:backdrop {
-  background-color: #F6F6FA;
+  background-color: #ECECF0; /* surface.unfocused.light: backdrop titlebar flattens to the unfocused grey */
   color: rgba(60,60,67,0.60);
   box-shadow: none;
 }
@@ -358,12 +360,12 @@ window.maximized headerbar, window.fullscreen headerbar {
 
 .titlebar {
   color: #1D1D1F;
-  background-color: rgba(246,246,250,0.62);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.50);
-  border-top-left-radius: 10px;
+  background-color: #F6F6FA; /* glass.fill.light.solid: same unified treatment as headerbar */
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.50); /* glass.edge.top */
+  border-top-left-radius: 10px; /* radius.window */
   border-top-right-radius: 10px;
 }
-.titlebar:backdrop { background-color: #F6F6FA; color: rgba(60,60,67,0.60); }
+.titlebar:backdrop { background-color: #ECECF0; color: rgba(60,60,67,0.60); }
 .maximized .titlebar, .fullscreen .titlebar {
   border-top-left-radius: 0;
   border-top-right-radius: 0;
@@ -381,25 +383,78 @@ headerbar button.suggested-action, .titlebar button.suggested-action {
   background-image: linear-gradient(to bottom, #5AC8FA, #0A84FF);
   color: #FFFFFF;
 }
-headerbar entry, .titlebar entry { background-color: #FFFFFF; }
+headerbar entry, .titlebar entry { background-color: #FFFFFF; border-radius: 6px; } /* radius.button: capsule search/entry in the toolbar */
 
-headerbar separator { background-color: rgba(29,29,31,0.12); }
+headerbar separator, .titlebar separator { background-color: transparent; }
 
-/* Window controls: traffic-light trio drawn by the window-control
-   icon/cursor line; CSS only sizes and spaces them here. */
+/* ---- Window controls: traffic lights (token group titlebutton.*) ----
+   Geometry: each button box is a 20px hot area, but the visible disc
+   is painted by a centered radial-gradient of titlebutton.size
+   (12px) diameter over a 1px darker ring (titlebutton.ring), so the
+   visual circle stays exactly token-sized while the hot area is a
+   little larger. Buttons sit adjacent with no extra margin, giving a
+   20px pitch = 12px disc + titlebutton.spacing (8px) of clear space;
+   the first disc's left edge lands at headerbar padding 8px +
+   (20-12)/2 = 12px from the window edge (the token's left offset).
+   Resting state shows plain colored discs only: the symbolic glyph
+   image is transparent and the button foreground (which tints the
+   symbolic icon) is transparent too.
+   Group hover: GTK has no per-group hover node for titlebuttons --
+   GTK4 offers the windowcontrols box, GTK3 nothing below the
+   headerbar -- so the reveal is hung on the titlebar container level
+   (headerbar / .titlebar, plus windowcontrols itself where it
+   exists): hovering the titlebar shows all three glyphs at once in
+   titlebutton.glyph color. This container-level reveal is a platform
+   approximation of the macOS group hover, not per-button hover.
+   The rules hang off .titlebar as well as headerbar, so traditional
+   GTK3 titlebar windows (menubar apps such as the terminal) get the
+   same trio, not only GTK4 headerbar apps.
+   Backdrop: all three discs switch to the inactive grey token and
+   glyphs stay hidden, including under container hover. */
 button.titlebutton {
-  min-width: 16px;
-  min-height: 16px;
-  padding: 2px;
-  margin: 0 2px;
+  min-width: 20px;
+  min-height: 20px;
+  padding: 0;
+  margin: 0;
   border: none;
   border-radius: 999px; /* structural: circular window controls */
   background-color: transparent;
+  background-image: none;
   box-shadow: none;
+  color: transparent;
 }
-button.titlebutton:hover { background-color: rgba(29,29,31,0.06); }
-button.titlebutton:active { background-color: rgba(29,29,31,0.12); }
-headerbar:backdrop button.titlebutton { opacity: 0.6; }
+button.titlebutton:hover, button.titlebutton:active { background-color: transparent; }
+button.titlebutton image { opacity: 0; }
+
+button.titlebutton.close { background-image: radial-gradient(circle, #FF5F57 6px, transparent 6px), radial-gradient(circle, rgba(0,0,0,0.18) 7px, transparent 7px); }
+button.titlebutton.close:hover { background-image: radial-gradient(circle, #D9514A 6px, transparent 6px), radial-gradient(circle, rgba(0,0,0,0.18) 7px, transparent 7px); } /* titlebutton.close.hover */
+button.titlebutton.close:active { background-image: radial-gradient(circle, #B8453F 6px, transparent 6px), radial-gradient(circle, rgba(0,0,0,0.18) 7px, transparent 7px); } /* titlebutton.close.pressed */
+button.titlebutton.minimize { background-image: radial-gradient(circle, #FEBC2E 6px, transparent 6px), radial-gradient(circle, rgba(0,0,0,0.18) 7px, transparent 7px); }
+button.titlebutton.minimize:hover { background-image: radial-gradient(circle, #D8A027 6px, transparent 6px), radial-gradient(circle, rgba(0,0,0,0.18) 7px, transparent 7px); } /* titlebutton.minimize.hover */
+button.titlebutton.minimize:active { background-image: radial-gradient(circle, #B88821 6px, transparent 6px), radial-gradient(circle, rgba(0,0,0,0.18) 7px, transparent 7px); } /* titlebutton.minimize.pressed */
+button.titlebutton.maximize { background-image: radial-gradient(circle, #28C840 6px, transparent 6px), radial-gradient(circle, rgba(0,0,0,0.18) 7px, transparent 7px); }
+button.titlebutton.maximize:hover { background-image: radial-gradient(circle, #22AA36 6px, transparent 6px), radial-gradient(circle, rgba(0,0,0,0.18) 7px, transparent 7px); } /* titlebutton.maximize.hover */
+button.titlebutton.maximize:active { background-image: radial-gradient(circle, #1D902E 6px, transparent 6px), radial-gradient(circle, rgba(0,0,0,0.18) 7px, transparent 7px); } /* titlebutton.maximize.pressed */
+
+headerbar:hover button.titlebutton, .titlebar:hover button.titlebutton,
+windowcontrols:hover button.titlebutton {
+  color: rgba(0,0,0,0.55); /* titlebutton.glyph */
+}
+headerbar:hover button.titlebutton image, .titlebar:hover button.titlebutton image,
+windowcontrols:hover button.titlebutton image { opacity: 1; }
+
+headerbar:backdrop button.titlebutton.close, headerbar:backdrop button.titlebutton.minimize,
+headerbar:backdrop button.titlebutton.maximize,
+.titlebar:backdrop button.titlebutton.close, .titlebar:backdrop button.titlebutton.minimize,
+.titlebar:backdrop button.titlebutton.maximize,
+button.titlebutton.close:backdrop, button.titlebutton.minimize:backdrop,
+button.titlebutton.maximize:backdrop {
+  background-image: radial-gradient(circle, #D6D6D6 6px, transparent 6px), radial-gradient(circle, rgba(0,0,0,0.12) 7px, transparent 7px); /* titlebutton.inactive.light */
+  color: transparent;
+}
+headerbar:backdrop button.titlebutton image, .titlebar:backdrop button.titlebutton image,
+headerbar:hover:backdrop button.titlebutton image, .titlebar:hover:backdrop button.titlebutton image,
+button.titlebutton:backdrop image { opacity: 0; }
 
 
 /* ---- Toolbars, search bars, action bars, path bars ---- */
@@ -433,7 +488,7 @@ actionbar:backdrop > revealer > box { background-color: #ECECF0; }
 
 statusbar { padding: 4px; color: rgba(60,60,67,0.60); }
 
-.path-bar button { padding-left: 8px; padding-right: 8px; }
+.path-bar button { padding-left: 8px; padding-right: 8px; border-radius: 6px; } /* radius.button: capsule path segments */
 .path-bar button:checked {
   background-color: rgba(29,29,31,0.12);
   color: #1D1D1F;
@@ -503,7 +558,7 @@ menu separator { margin: 4px 8px; background-color: rgba(29,29,31,0.12); }
 menubar {
   padding: 0;
   color: #1D1D1F;
-  background-color: rgba(246,246,250,0.62);
+  background-color: #F6F6FA; /* glass.fill.light.solid: menubar sits in the same unified bar as the titlebar */
   box-shadow: inset 0 1px 0 rgba(255,255,255,0.50);
 }
 menubar > menuitem { padding: 4px 8px; border-radius: 0; }
@@ -602,22 +657,30 @@ tabview:drop(active) { box-shadow: inset 0 0 0 2px #0A84FF; }
    Colored row icons: GTK CSS cannot recolor app-supplied color icons, and
    this theme deliberately does NOT apply any -gtk-icon-effect, filter or
    opacity to sidebar row icons, so colored icons keep their colors
-   (CSS-reachable scope of the "icons stay colored" requirement). */
+   (CSS-reachable scope of the "icons stay colored" requirement).
+   Part 2: the sidebar fill is the SOLID glass token (glass.fill.*.solid),
+   not the translucent fill, so the sidebar reads as its own material
+   against the white/content base while staying flush to the edge.
+   Selected rows use the soft grey highlight tokens (sidebar.selection.*),
+   never a saturated accent fill; accent blue survives only in the
+   drop-target ring. Row shape is a small inset pill (margin +
+   radius.button) -- the GNOME-feasible form of the checklist's
+   rounded selection highlight. */
 .sidebar {
   color: #1D1D1F;
-  background-color: rgba(246,246,250,0.62);
+  background-color: #F6F6FA; /* glass.fill.light.solid */
   border: none;
   box-shadow: none;
 }
-.sidebar:backdrop { background-color: #F6F6FA; color: rgba(60,60,67,0.60); }
+.sidebar:backdrop { background-color: #ECECF0; color: rgba(60,60,67,0.60); }
 .sidebar > separator, .sidebar.separator { background-color: transparent; }
 
 placessidebar {
   color: #1D1D1F;
-  background-color: rgba(246,246,250,0.62);
+  background-color: #F6F6FA; /* glass.fill.light.solid */
   border: none;
 }
-placessidebar:backdrop { background-color: #F6F6FA; }
+placessidebar:backdrop { background-color: #ECECF0; }
 placessidebar > viewport.frame { border-style: none; }
 placessidebar row {
   min-height: 28px;
@@ -627,12 +690,12 @@ placessidebar row {
   color: #1D1D1F;
 }
 placessidebar row:hover { background-color: rgba(29,29,31,0.06); }
-placessidebar row:selected { color: #FFFFFF; background-color: #0A84FF; }
+placessidebar row:selected { color: #1D1D1F; background-color: rgba(29,29,31,0.10); } /* sidebar.selection.light: soft grey highlight, not accent blue */
 placessidebar row:drop(active) { box-shadow: inset 0 0 0 2px #0A84FF; }
 placessidebar row image.sidebar-icon { padding-right: 8px; }
 
-.navigation-sidebar { background-color: rgba(246,246,250,0.62); }
-.navigation-sidebar:backdrop { background-color: #F6F6FA; }
+.navigation-sidebar { background-color: #F6F6FA; } /* glass.fill.light.solid */
+.navigation-sidebar:backdrop { background-color: #ECECF0; }
 .navigation-sidebar > row {
   min-height: 28px;
   padding: 2px 8px;
@@ -641,7 +704,7 @@ placessidebar row image.sidebar-icon { padding-right: 8px; }
   color: #1D1D1F;
 }
 .navigation-sidebar > row:hover { background-color: rgba(29,29,31,0.06); }
-.navigation-sidebar > row:selected { color: #FFFFFF; background-color: #0A84FF; }
+.navigation-sidebar > row:selected { color: #1D1D1F; background-color: rgba(29,29,31,0.10); } /* sidebar.selection.light */
 .navigation-sidebar > row:disabled { color: rgba(60,60,67,0.40); }
 
 list { color: #1D1D1F; background-color: #FFFFFF; }
@@ -961,8 +1024,8 @@ filechooser {
   color: #1D1D1F;
   background-color: #F6F6FA;
 }
-filechooser .sidebar { background-color: rgba(246,246,250,0.62); }
-filechooser placessidebar { background-color: rgba(246,246,250,0.62); }
+filechooser .sidebar { background-color: #F6F6FA; }
+filechooser placessidebar { background-color: #F6F6FA; }
 filechooser list, filechooser treeview { background-color: #FFFFFF; }
 filechooser actionbar > revealer > box { background-color: #F6F6FA; }
 

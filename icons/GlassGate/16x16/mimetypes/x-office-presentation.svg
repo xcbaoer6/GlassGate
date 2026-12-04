@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+  <!-- GlassGate mimetype 16px simplified: x-office-presentation. Optical size 16: solid paper, thick glyph, no decoration -->
+  <path d="M3 1 H10 L13 4 V15 H3 Z" fill="#EFF4FA" stroke="#7E97B5" stroke-width="1"/>
+  <path d="M10 1 V4 H13 Z" fill="#B9CBDF"/>
+  <rect x="4.5" y="4" width="7" height="5.5" fill="#E07B24"/><path d="M6 8 L8 6 L9.5 7.5 L11 5.8" stroke="#FFFFFF" stroke-width="1.2" fill="none"/>
+  <rect x="3" y="12.6" width="10" height="2.4" fill="#E07B24"/>
+</svg>

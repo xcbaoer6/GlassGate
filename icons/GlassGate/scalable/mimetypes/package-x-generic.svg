@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- GlassGate mimetype: package-x-generic. Cardboard box + sealing tape (family exception to paper form: package glyph). Gradient 180deg -->
+  <defs>
+    <linearGradient id="box" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C89B6A"/><stop offset="1" stop-color="#9A6B3F"/></linearGradient>
+    <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.30"/><stop offset="0.45" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
+  </defs>
+  <path d="M128 30 L216 66 V154 L128 192 L40 154 V66 Z" fill="url(#box)" stroke="#7A5230" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M40 66 L128 102 L216 66 L128 30 Z" fill="#DDB287"/>
+  <path d="M128 102 V192" stroke="#7A5230" stroke-width="3"/>
+  <rect x="112" y="34" width="32" height="160" fill="#E8E0D2" opacity="0.85" transform="rotate(0)"/>
+  <path d="M112 41 L144 54 V188 L112 175 Z" fill="#EFE7D8" opacity="0.9"/>
+  <path d="M40 66 L128 102 L216 66 V110 L128 146 L40 110 Z" fill="url(#gloss)"/>
+</svg>

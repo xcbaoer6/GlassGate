@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- GlassGate mimetype: application-x-iso9660. Paper form: white to light blue-grey gradient 180deg, folded corner, coloured band + type glyph. Tokens: icon.gradient.angle 180, radius via paper fold -->
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCE8F5"/>
+    </linearGradient>
+    <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.38"/><stop offset="0.45" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="pc"><path d="M58 28 H162 L198 64 V228 H58 Z"/></clipPath>
+    
+  </defs>
+  <path d="M58 28 H162 L198 64 V228 H58 Z" fill="url(#paper)" stroke="#9FB2C8" stroke-width="3"/>
+  <g clip-path="url(#pc)"><rect x="58" y="28" width="140" height="90" fill="url(#gloss)"/>
+  <rect x="58" y="186" width="140" height="42" fill="#5A6B84"/></g>
+  <circle cx="128" cy="108" r="48" fill="#C9D6E8" stroke="#8FA5C0" stroke-width="4"/><circle cx="128" cy="108" r="34" fill="none" stroke="#EAF1FA" stroke-width="6"/><circle cx="128" cy="108" r="13" fill="#FFFFFF" stroke="#8FA5C0" stroke-width="4"/><text x="128" y="216" font-family="Inter, DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">ISO</text>
+  <path d="M162 28 V64 H198 Z" fill="#C3D4E8" stroke="#9FB2C8" stroke-width="3" stroke-linejoin="round"/>
+</svg>

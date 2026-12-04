@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- GlassGate 16px simplified: solid portable drive + plug. -->
+  <rect x="20" y="60" width="182" height="136" rx="18" fill="#0A84FF"/>
+  <rect x="196" y="92" width="42" height="72" rx="8" fill="#8E8E93"/>
+  <circle cx="62" cy="156" r="12" fill="#FFFFFF"/><rect x="90" y="146" width="82" height="15" rx="7.5" fill="#FFFFFF"/>
+</svg>

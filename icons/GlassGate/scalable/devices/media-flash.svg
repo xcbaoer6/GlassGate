@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- GlassGate device: media-flash (SD card, v-rect, cut corner + lock switch). Keylines per tokens (h-rect 224x160 / circle d208 / v-rect 160x224). -->
+  <defs><linearGradient id="alu" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E9E9EE"/><stop offset="1" stop-color="#AEAEB2"/>
+    </linearGradient>
+    <linearGradient id="alu2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#C7C7CC"/><stop offset="1" stop-color="#8E8E93"/>
+    </linearGradient><linearGradient id="scr" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5AC8FA"/><stop offset="1" stop-color="#0A84FF"/>
+    </linearGradient><linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.38"/>
+      <stop offset="0.45" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient></defs>
+  <path d="M56 232 V48 Q56 24 80 24 H152 L200 72 V232 Q200 240 192 240 H64 Q56 240 56 232 Z" fill="url(#scr)"/>
+  <path d="M56 24 H200 V96 H56 Z" fill="url(#gloss)"/>
+  <rect x="76" y="104" width="104" height="88" rx="8" fill="#FFFFFF" opacity="0.92"/>
+  <rect x="88" y="120" width="60" height="11" rx="5.5" fill="#0A84FF"/>
+  <rect x="88" y="140" width="80" height="9" rx="4.5" fill="#B9D9F2"/>
+  <rect x="88" y="158" width="66" height="9" rx="4.5" fill="#B9D9F2"/>
+  <rect x="168" y="44" width="14" height="34" rx="4" fill="#FFD60A"/>
+</svg>

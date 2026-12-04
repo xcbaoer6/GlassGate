@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- GlassGate device: media-optical (disc, circle keyline d208). Keylines per tokens (h-rect 224x160 / circle d208 / v-rect 160x224). -->
+  <defs><linearGradient id="alu" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E9E9EE"/><stop offset="1" stop-color="#AEAEB2"/>
+    </linearGradient>
+    <linearGradient id="alu2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#C7C7CC"/><stop offset="1" stop-color="#8E8E93"/>
+    </linearGradient><linearGradient id="scr" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5AC8FA"/><stop offset="1" stop-color="#0A84FF"/>
+    </linearGradient><linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.38"/>
+      <stop offset="0.45" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient></defs>
+  <circle cx="128" cy="128" r="104" fill="url(#alu)"/>
+  <circle cx="128" cy="128" r="104" fill="none" stroke="#AEAEB2" stroke-width="2"/>
+  <path d="M128 24 A104 104 0 0 1 218 176 L128 128 Z" fill="#5AC8FA" opacity="0.28"/>
+  <path d="M128 232 A104 104 0 0 1 38 80 L128 128 Z" fill="#B04A9E" opacity="0.20"/>
+  <circle cx="128" cy="128" r="56" fill="none" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="3"/>
+  <circle cx="128" cy="128" r="30" fill="#F6F6FA"/>
+  <circle cx="128" cy="128" r="17" fill="#FFFFFF" stroke="#AEAEB2" stroke-width="3"/>
+</svg>

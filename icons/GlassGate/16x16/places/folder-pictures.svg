@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- GlassGate 16px simplified: solid folder silhouette + bold badge, no paper/gloss/gradient (tokens optical-size 16). -->
+  <path d="M24 216 V72 Q24 52 44 52 H88 Q98 52 104 44 L116 28 Q121 20 132 20 H212 Q232 20 232 40 V216 Z" fill="#12A594"/>
+  <path d="M14 104 H242 L232 204 Q230 224 208 224 H48 Q26 224 24 204 Z" fill="#12A594"/>
+  <g fill="#FFFFFF"><circle cx="150" cy="142" r="10"/><path d="M82 202 L120 152 L140 178 L152 162 L176 202 Z"/></g>
+</svg>

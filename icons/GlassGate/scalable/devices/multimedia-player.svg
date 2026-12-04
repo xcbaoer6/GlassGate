@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- GlassGate device: multimedia-player (screen + click wheel, v-rect). Keylines per tokens (h-rect 224x160 / circle d208 / v-rect 160x224). -->
+  <defs><linearGradient id="alu" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E9E9EE"/><stop offset="1" stop-color="#AEAEB2"/>
+    </linearGradient>
+    <linearGradient id="alu2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#C7C7CC"/><stop offset="1" stop-color="#8E8E93"/>
+    </linearGradient><linearGradient id="scr" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5AC8FA"/><stop offset="1" stop-color="#0A84FF"/>
+    </linearGradient><linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.38"/>
+      <stop offset="0.45" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient></defs>
+  <rect x="56" y="16" width="144" height="224" rx="22" fill="url(#alu)"/>
+  <rect x="56" y="16" width="144" height="100" fill="url(#gloss)"/>
+  <rect x="72" y="34" width="112" height="76" rx="8" fill="url(#scr)"/>
+  <path d="M118 56 L142 72 L118 88 Z" fill="#FFFFFF"/>
+  <circle cx="128" cy="168" r="46" fill="#F6F6FA"/>
+  <circle cx="128" cy="168" r="19" fill="url(#alu2)"/>
+</svg>

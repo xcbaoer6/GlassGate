@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- GlassGate 16px simplified: solid bin silhouette. -->
+  <rect x="56" y="72" width="144" height="18" rx="9" fill="#8E8E93"/>
+  <rect x="102" y="52" width="52" height="16" rx="8" fill="#8E8E93"/>
+  <path d="M70 90 H186 L176 210 Q174 230 152 230 H104 Q82 230 80 210 Z" fill="#AEAEB2"/>
+  <g stroke="#FFFFFF" stroke-width="11" stroke-linecap="round"><path d="M106 118 L109 200"/><path d="M128 118 V202"/><path d="M150 118 L147 200"/></g>
+</svg>

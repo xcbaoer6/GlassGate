@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- GlassGate: folder-documents (page badge). Folder family: same geometry as samples/folder.svg (back/front/gloss/tab r6), badge/tint swapped. -->
+  <defs>
+    <linearGradient id="back" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4FB6F5"/><stop offset="1" stop-color="#0E7CD6"/>
+    </linearGradient>
+    <linearGradient id="front" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6FD3FF"/><stop offset="1" stop-color="#1293E8"/>
+    </linearGradient>
+    <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.38"/>
+      <stop offset="0.45" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <path d="M28 210 V78 Q28 64 42 64 H86 Q95 64 100 56 L111 42 Q115 36 124 36 H214 Q228 36 228 50 V210 Z" fill="url(#back)"/>
+  <rect x="40" y="56" width="176" height="128" rx="6" fill="#FFFFFF" opacity="0.92"/>
+  <rect x="56" y="76" width="110" height="9" rx="4.5" fill="#B9D9F2"/>
+  <rect x="56" y="94" width="144" height="9" rx="4.5" fill="#D5E9F9"/>
+  <rect x="56" y="112" width="88" height="9" rx="4.5" fill="#D5E9F9"/>
+  <path d="M18 106 H238 L229 202 Q227 220 209 220 H47 Q29 220 27 202 Z" fill="url(#front)"/>
+  <path d="M18 106 H238 L234 148 H22 Z" fill="url(#gloss)"/>
+  <path d="M20 108 H236" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="2"/>
+  <g><path d="M104 132 H140 L156 148 V198 Q156 202 152 202 H104 Q100 202 100 198 V136 Q100 132 104 132 Z" fill="#FFFFFF"/><path d="M140 132 L156 148 H144 Q140 148 140 144 Z" fill="#B9D9F2"/><rect x="110" y="160" width="36" height="7" rx="3.5" fill="#1293E8"/><rect x="110" y="174" width="36" height="7" rx="3.5" fill="#7FB8E8"/><rect x="110" y="188" width="24" height="7" rx="3.5" fill="#7FB8E8"/></g>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- GlassGate: network-server. Horizontal server chassis 224x160 keyline, dark glass + accent LEDs. -->
+  <defs>
+    <linearGradient id="case" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3A3A44"/><stop offset="1" stop-color="#17171E"/>
+    </linearGradient>
+    <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.38"/>
+      <stop offset="0.45" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="48" width="224" height="160" rx="18" fill="url(#case)"/>
+  <rect x="16" y="48" width="224" height="72" fill="url(#gloss)"/>
+  <rect x="34" y="70" width="120" height="34" rx="8" fill="#26262E" stroke="#55555F" stroke-width="2"/>
+  <rect x="34" y="118" width="120" height="34" rx="8" fill="#26262E" stroke="#55555F" stroke-width="2"/>
+  <rect x="34" y="166" width="120" height="26" rx="8" fill="#26262E" stroke="#55555F" stroke-width="2"/>
+  <circle cx="196" cy="87" r="10" fill="#30D158"/><circle cx="196" cy="135" r="10" fill="#0A84FF"/><circle cx="196" cy="179" r="8" fill="#FFD60A"/>
+  <g fill="#55555F"><circle cx="52" cy="87" r="5"/><circle cx="70" cy="87" r="5"/><circle cx="52" cy="135" r="5"/><circle cx="70" cy="135" r="5"/></g>
+</svg>

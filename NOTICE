@@ -1,0 +1,48 @@
+GlassGate — upstream attributions / 上游归属
+=============================================
+
+GlassGate is a derivative work. The following upstream projects are used as
+a base, as interim placeholders, or at runtime. Their copyright notices and
+license terms are preserved here as required. Nothing in this file grants
+any affiliation with the upstream authors or with Apple Inc.
+
+---------------------------------------------------------------------
+
+1. MacTahoe-gtk-theme  (skeleton base / 骨架基底)
+   Author: vinceliuice
+   Source: https://github.com/vinceliuice/MacTahoe-gtk-theme
+   License: MIT License (its COPYING file is signed "WhiteSur Developers")
+   Status in this repo: NOT vendored. The upstream tree is kept outside
+   this repository as a build reference only; GlassGate's own gtk/ and
+   shell/ work derives from its structure. MIT terms permit modification
+   and redistribution with the copyright notice retained — this notice
+   is that retention.
+
+2. MacTahoe-icon-theme  (interim placeholder icons / 垫底图标)
+   Author: vinceliuice
+   Source: https://github.com/vinceliuice/MacTahoe-icon-theme
+   License: GPL-3.0
+   Status: installed by scripts/install.sh as a placeholder until
+   GlassGate's own icons/ replace it, app by app. Not vendored.
+
+3. WhiteSur-cursors  (interim placeholder cursors / 垫底光标)
+   Author: vinceliuice
+   Source: https://github.com/vinceliuice/WhiteSur-cursors
+   License: GPL-3.0
+   Status: installed by scripts/install.sh as a placeholder until
+   GlassGate's own cursors/ replace it. Not vendored.
+
+4. Blur My Shell  (runtime dependency, glass blur / 运行时毛玻璃)
+   Author: aunetx
+   Source: https://github.com/aunetx/blur-my-shell
+   License: GPL-3.0
+   Status: runtime dependency installed separately by the user or by
+   scripts/install.sh. Not vendored, not modified.
+
+---------------------------------------------------------------------
+
+Fonts: GlassGate uses Inter (SIL Open Font License 1.1, © The Inter
+Project Authors, https://github.com/rsms/inter) as its interface font.
+Apple's SF Pro is proprietary and is never bundled.
+
+GlassGate itself is licensed under GPL-3.0 (see LICENSE).

@@ -112,6 +112,16 @@
 | `dock.gap` | 9 px（Part 0 修订：原 6 → 9，据 UI Kit 节距 45 = 图标 36 + gap 9） |
 | `dock.margin.bottom` | 4 px（Part 0 新增：UI Kit 示例中 Dock 盘底距屏底 4） |
 | `space.unit` | 4 px（全部间距取其整数倍） |
+| `appgrid.icon.size` | 64 px（Part 1 新增：应用网格图标基准档；写在 `.overview-icon` 节点上——GNOME 46 的 BaseIcon 只从该节点读 icon-size，网格内实际档位由布局按页面尺寸在 96/64/48/32/24/16 中取能装下的最大档） |
+| `appgrid.spacing` | 12 px（Part 1 新增：`.icon-grid` row/column-spacing = space.unit ×3，上游 GNOME 46 量级） |
+| `appgrid.spacing.max` | 36 px（Part 1 新增：max-row/column-spacing = space.unit ×9） |
+| `appgrid.page-padding` | 24 px 纵 / 18 px 横（Part 1 新增：`.icon-grid` page-padding；横向 18 为上游 GNOME 46 原值，非 space.unit 整数倍，照录） |
+
+> ⚠️ Part 1 实证教训（2026-12-05，东京机 GNOME 46.0）：`appgrid.*` 这组数不是纯视觉量——
+> 它们连同 `.overview-icon` 的 padding 一起进 IconGridLayout 的「装入判定」
+> （首项实测尺寸 × 行列数 + 间距 + 页边距 ≤ 页面尺寸，逐档试 96→16，全不过回落 16px）。
+> 间距/padding 写大，图标反而被压到最小档：旧值 spacing 36/max 72 + `.overview-icon`
+> padding 6px 曾把整个网格压成 16px 小点、标签全截断。改这组数前先想清判定账。
 
 ## 9. 派生色登记（CSS 实测盘点后补登，2026-12-05 深审修复）
 

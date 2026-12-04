@@ -1338,25 +1338,41 @@ StEntry.error {
   border-radius: 10px; /* radius.popover */
 }
 
-/* App grid */
+/* App grid — spacing/padding here are NOT free visual choices: GNOME 46's
+ * IconGridLayout._findBestIconSize() feeds row/column spacing, page padding
+ * and the first item's measured size into a fit test over the icon-size
+ * ladder (96/64/48/32/24/16) and falls back to 16px (TINY) when no size
+ * fits. Oversized spacing therefore SHRINKS the icons (Part 1 root cause,
+ * verified on GNOME 46.0: 36/72 spacing collapsed the grid to 16px).
+ * Values stay at the upstream GNOME 46 magnitudes, registered as the
+ * appgrid.* tokens in design/tokens.md. */
 .icon-grid {
-  row-spacing: 36px;
-  column-spacing: 36px;
-  max-row-spacing: 72px;
-  max-column-spacing: 72px;
-  page-padding-top: 24px;
-  page-padding-bottom: 24px;
-  page-padding-left: 12px;
-  page-padding-right: 12px;
+  row-spacing: 12px; /* appgrid.spacing */
+  column-spacing: 12px; /* appgrid.spacing */
+  max-row-spacing: 36px; /* appgrid.spacing.max */
+  max-column-spacing: 36px; /* appgrid.spacing.max */
+  page-padding-top: 24px; /* appgrid.page-padding (vertical) */
+  page-padding-bottom: 24px; /* appgrid.page-padding (vertical) */
+  page-padding-left: 18px; /* appgrid.page-padding (horizontal) */
+  page-padding-right: 18px; /* appgrid.page-padding (horizontal) */
 }
 
 .overview-tile {
   background-color: transparent;
 }
 
+/* .overview-icon is Shell's BaseIcon (a SquareBin). Two rules:
+ * - NO padding here: padding on the SquareBin inflates the measured item
+ *   size in the grid fit test above and pushes the grid down the icon-size
+ *   ladder (Part 1: padding 6px alone capped 720p at the 32px step).
+ * - icon-size belongs on THIS node: BaseIcon.vfunc_style_changed() reads
+ *   'icon-size' from the .overview-icon theme node itself. A descendant
+ *   rule like `.overview-icon StIcon { icon-size: ... }` never reaches it
+ *   (and grid items are sized by the layout via setIconSize() anyway) —
+ *   the old StIcon rule was dead code and has been removed. */
 .overview-icon {
   border-radius: 10px; /* radius.popover: icon tile hover plate */
-  padding: 6px;
+  icon-size: 64px; /* appgrid.icon.size */
   transition-duration: 150ms;
 }
 
@@ -1370,10 +1386,6 @@ StEntry.error {
 .overview-tile:checked .overview-icon,
 .overview-tile:highlighted .overview-icon {
   background-color: rgba(255, 255, 255, 0.24);
-}
-
-.overview-tile .overview-icon StIcon {
-  icon-size: 64px;
 }
 
 .app-grid-app-label,

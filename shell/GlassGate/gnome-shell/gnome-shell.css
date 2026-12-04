@@ -144,11 +144,11 @@ StScrollBar StButton#hhandle:active {
 }
 
 .button.default:hover {
-  background-color: #3395FF;
+  background-color: #5AC8FA;
 }
 
 .button.default:active {
-  background-color: #0070E0;
+  background-color: #0A84FF;
 }
 
 .icon-button {
@@ -1005,11 +1005,11 @@ StEntry.error {
 }
 
 .quick-toggle:checked:hover {
-  background-color: #3395FF;
+  background-color: #5AC8FA;
 }
 
 .quick-toggle:checked:active {
-  background-color: #0070E0;
+  background-color: #0A84FF;
 }
 
 .quick-toggle .quick-toggle-title {
@@ -1517,7 +1517,7 @@ StWidget.focused .app-grid-running-dot {
 }
 
 .window-close:hover {
-  background-color: #FF6961;
+  background-color: #FF453A;
 }
 
 .window-close:active {
@@ -2595,7 +2595,7 @@ StWidget.focused .app-grid-running-dot {
 
 .screenshot-ui-capture-button:cast:hover .screenshot-ui-capture-button-circle,
 .screenshot-ui-capture-button:cast:focus .screenshot-ui-capture-button-circle {
-  background-color: #FF6961;
+  background-color: #FF453A;
 }
 
 .screenshot-ui-capture-button:cast:active .screenshot-ui-capture-button-circle {
@@ -2832,12 +2832,12 @@ StWidget.focused .app-grid-running-dot {
 
 .keyboard-key.enter-key:focus,
 .keyboard-key.enter-key:hover {
-  background-color: #3395FF;
+  background-color: #5AC8FA;
 }
 
 .keyboard-key.enter-key:checked,
 .keyboard-key.enter-key:active {
-  background-color: #0070E0;
+  background-color: #0A84FF;
 }
 
 .keyboard-key.shift-key-uppercase {

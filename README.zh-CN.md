@@ -8,34 +8,34 @@ GlassGate 是一个**主题**——不是发行版，不是桌面环境。它装
 
 - `gtk/` — GTK 主题（CSS），覆盖 GTK3 与 GTK4/libadwaita 可及的范围：全系统统一收紧的窗口圆角、贴边侧边栏、更统一的工具栏
 - `shell/` — GNOME Shell 主题：顶栏、悬浮玻璃 Dock、活动概览、锁屏
-- `icons/` — 自绘 SVG 图标主题，严格遵循 freedesktop 图标主题规范与图标命名规范，含 symbolic 单色图标，各尺寸按光学尺寸原则单独简化
-- `cursors/` — 自绘光标，按 Xcursor 格式打包，热点逐个校准
+- `icons/` — 自绘 SVG 图标主题，严格遵循 freedesktop 图标主题规范与图标命名规范，含 symbolic 单色图标，各尺寸按光学尺寸原则单独简化：共 351 个 SVG 文件、226 个独立图稿（其余为同一图稿在 freedesktop 标准别名下的同文件复制）
+- `cursors/` — 自绘光标（34 态），按 Xcursor 格式打包，热点逐个校准
 - `wallpapers/` — 为本主题自绘/生成的配套壁纸
 
-全部视觉数值（圆角、玻璃不透明度、间距、色值）收敛于一份**设计令牌**，GTK 与 Shell 两套样式都由令牌生成，CSS 里不许散写魔法数。
+全部视觉数值（圆角、玻璃不透明度、间距、色值）收敛于一份**设计令牌**（`design/tokens.md`，含派生色登记），GTK 与 Shell 两套样式都取自令牌，CSS 里不许散写未登记的魔法数。
 
 ## 现状
 
-**立项 / 框定阶段。** 设计底稿（框定书）已定稿，存于项目本地工作文件、不随仓发布；项目宪法在 [`AGENTS.md`](AGENTS.md)。GlassGate 自绘资产尚未落地；下方安装脚本目前装的仍是上游 MacTahoe 的样子，作为垫底。
+**v0.1.0 —— 首个发布版。** 核心版已全量落地：GTK 与 Shell 样式、自绘图标主题、光标整套与壁纸均为 GlassGate 自有资产。设计底稿（框定书）存于项目本地工作文件、不随仓发布；项目宪法在 [`AGENTS.md`](AGENTS.md)。
 
 ## 路线图
 
-1. **核心版先行**——Dock 高频应用图标、文件夹图标、光标整套、壁纸，以及 GTK/Shell 样式的「27 增量」调校（圆角、侧边栏、工具栏、玻璃不透明度、活动窗口区分）
+1. **核心版先行（v0.1.0 已完成）**——Dock 高频应用图标、文件夹图标、光标整套、壁纸，以及 GTK/Shell 样式的「27 增量」调校（圆角、侧边栏、工具栏、玻璃不透明度、活动窗口区分）
 2. **长尾后补**——图标覆盖按 freedesktop 命名规范逐批扩；没覆盖的应用靠图标主题继承垫底
 3. **逐版验活**——每版在 Ubuntu LTS 与最新 Fedora 上，浅色+深色、100%/200% 缩放，截图过目
 
-## 先睹垫底效果
+## 安装
 
 ```bash
 bash scripts/install.sh        # 浅色
 bash scripts/install.sh dark   # 深色
 ```
 
-装完注销重登一次。脚本可逆，还原命令写在脚本末尾。（当前装的是上游 MacTahoe 主题/图标与 WhiteSur 光标作垫底，将逐件换成 GlassGate 自绘资产。）
+装完注销重登一次。安装脚本纯本地运行：只装本仓的 GlassGate 自有资产（GTK/Shell 样式、图标、光标、壁纸），不联网、不 clone 任何上游项目。脚本可逆：`bash scripts/uninstall.sh` 可卸载全套并复位设置。
 
 ## 血统与许可
 
-GlassGate 是 [MacTahoe-gtk-theme](https://github.com/vinceliuice/MacTahoe-gtk-theme)（MIT，© vinceliuice）的**派生作品**，以其为结构基底。垫底与运行时组件包括 MacTahoe-icon-theme、WhiteSur-cursors、Blur My Shell（均为 GPL-3.0）。完整归属见 [`NOTICE`](NOTICE)。
+GlassGate 的 GTK/Shell CSS 是 [MacTahoe-gtk-theme](https://github.com/vinceliuice/MacTahoe-gtk-theme)（MIT，© vinceliuice / WhiteSur Developers；MIT 全文见 [`NOTICE`](NOTICE)）的**派生作品**，以其为结构基底。MacTahoe-icon-theme 与 WhiteSur-cursors（GPL-3.0）仅在立项期作过垫底，**现已不再使用、也不再安装**；Blur My Shell（GPL-3.0）是可选的、由用户自行安装的运行时扩展。完整归属见 [`NOTICE`](NOTICE)。
 
 GlassGate 以 **GPL-3.0** 发布（见 [`LICENSE`](LICENSE)）。
 

@@ -11,3 +11,6 @@ debug/
 local-state/
 __pycache__/
 *.pyc
+icon-theme.cache
+*.bak
+*.tmp

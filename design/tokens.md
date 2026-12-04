@@ -94,3 +94,37 @@
 | `dock.padding` | 8 px |
 | `dock.gap` | 6 px |
 | `space.unit` | 4 px（全部间距取其整数倍） |
+
+## 9. 派生色登记（CSS 实测盘点后补登，2026-12-05 深审修复）
+
+> 原则：CSS 里出现的每一个 hex / rgba 都必须能在本表（含本节）找到出处。
+> 本节登记的是有明确派生关系的色阶——不是散写的魔法数，而是下列令牌的
+> 系统性派生（反相 / 实色化 / 明暗一档 / alpha 档）。派生规则写清后，
+> 新增 CSS 只许用已登记值；再出现未登记值即违规。
+
+| 派生令牌 | 值 | 来源令牌 | 派生方式 | 使用场景 |
+|---|---|---|---|---|
+| `color.white` | #FFFFFF | —（基础色，icon.gloss / glass.edge 的 RGB 本体） | 本体 | 图标高光、深色底上的前景与描边；其 alpha 系列 rgba(255,255,255,*) 即 white 的透明档 |
+| `color.black` | #000000 | —（基础色，shadow.1 的 RGB 本体） | 本体 | 阴影本体；rgba(0,0,0,*) 为其 alpha 档 |
+| `color.ink.rgb` | rgb(11,16,38) | `color.ink` #0B1026 | hex→RGB 展开 | rgba(11,16,38,*) 为 ink 的 alpha 档（如 GTK 浮层底） |
+| `shadow.rgb` | rgb(10,16,40) | `shadow.2/3` 等阴影令牌的 RGB 本体 | 本体 | rgba(10,16,40,*) 系列阴影/内阴影 alpha 档 |
+| `glass.fill.light.solid` | #F6F6FA | `glass.fill.light` rgba(246,246,250,0.62) | 玻璃 RGB 实色化（去 alpha） | GTK 浅色不透明底 |
+| `glass.fill.dark.solid` | #24242C | `glass.fill.dark` rgba(36,36,44,0.55) | 玻璃 RGB 实色化（去 alpha） | GTK 深色不透明底 |
+| `color.label.on-dark` | #F5F5F7 | `color.white` + `glass.fill.light` RGB | 白色向玻璃浅色 RGB(246,246,250) 微偏的近白实色（245,245,247） | 深色场景主文字（Shell 全域、pad-osd 描边/填充）；其 alpha 档为 rgba(245,245,247,*) |
+| `color.label.on-dark.secondary` | rgba(235,235,245,*) | `color.label.on-dark` | 近白 RGB 下沉一档至 (235,235,245) 后取 alpha（0.40–0.85 多档） | 深色场景次级文字色阶（Shell） |
+| `color.label.rgb` | rgb(29,29,31) | `color.label` #1D1D1F | hex→RGB 展开 | rgba(29,29,31,*) 为 label 的 alpha 档 |
+| `color.label.secondary.rgb` | rgb(60,60,67) | `color.label.secondary` rgba(60,60,67,0.60) | RGB 本体 | rgba(60,60,67,*) 各 alpha 档 |
+| `color.accent.rgb` | rgb(10,132,255) | `color.accent` #0A84FF | hex→RGB 展开 | rgba(10,132,255,*) 为 accent 的 alpha 档 |
+| `color.accent.top.rgb` | rgb(90,200,250) | `color.accent.top` #5AC8FA | hex→RGB 展开 | rgba(90,200,250,*) 为 accent.top 的 alpha 档 |
+| `color.danger.rgb` | rgb(255,69,58) | `color.danger` #FF453A | hex→RGB 展开 | rgba(255,69,58,*) 为 danger 的 alpha 档 |
+| `color.warning.rgb` | rgb(255,214,10) | `color.warning` #FFD60A | hex→RGB 展开 | rgba(255,214,10,*) 为 warning 的 alpha 档 |
+| `surface.unfocused.light` | #ECECF0 | `glass.fill.light.solid` #F6F6FA | 实色玻璃底明度下压一档（每通道 −10 左右） | GTK 浅色非活动（backdrop）窗口/工具栏/actionbar 底色 |
+| `surface.unfocused.dark` | #1E1E26 | `glass.fill.dark.solid` #24242C | 实色玻璃底明度下压一档 | GTK 深色非活动（backdrop）底色 |
+| `surface.base.dark` | #1C1C24 | `glass.fill.dark.solid` #24242C | 再下压一档的深色内容基底（28,28,36） | GTK 深色 base/content/text-view 底色 |
+| `surface.raised.dark` | #2E2E38 | `glass.fill.dark.solid` #24242C | 实色玻璃底明度上抬一档（46,46,56） | GTK 深色卡片/凸起面（card、thumbnail、弹层、infobar）；rgba(46,46,56,*) 为其实色 RGB 的 alpha 档 |
+| `color.danger.pressed` | #D70015 | `color.danger` #FF453A | danger 按压态：明度/饱和向深红收一档 | Shell 窗口关闭按钮 :active、截图录制按钮 :active |
+| `color.warning.orange` | #FF9F0A | `icon.face.base` 终点 #FF9F0A | 图标令牌跨域复用（同一值、同一「警示橙」语义） | Shell 顶栏录屏/隐私指示点、结束会话与 polkit 警告文字 |
+
+已归并回令牌的旧值（不再登记、CSS 中已清除）：#3395FF（hover 蓝）→
+`color.accent.top` #5AC8FA；#0070E0（active 蓝）→ `color.accent` #0A84FF；
+#FF6961（hover 红）→ `color.danger` #FF453A。

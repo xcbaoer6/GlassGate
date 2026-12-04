@@ -28,3 +28,60 @@ icons/GlassGate/
 - 全部图标 SVG 代码绘制（渐变/高光/圆角参数化，数值见 `design/tokens.md`），
   16px 关键图标单独简化并过目，不许只靠缩放。
 - symbolic 图标无渐变无高光，粗线实心，随系统前景色染色。
+
+## 16px 专用简化版名录（对账单）
+
+修复后 `icons/GlassGate/16x16/` 四个目录的全部文件名，逐个列全，
+作为以后审计的对账单（由 `ls` 生成，增删 16px 图标时同步更新本节）：
+
+
+### 16x16/apps/（15 个）
+
+- `chromium.svg`
+- `code.svg`
+- `firefox.svg`
+- `org.gimp.GIMP.svg`
+- `org.gnome.Calculator.svg`
+- `org.gnome.Calendar.svg`
+- `org.gnome.Nautilus.svg`
+- `org.gnome.Photos.svg`
+- `org.gnome.Settings.svg`
+- `org.gnome.Software.svg`
+- `org.gnome.Terminal.svg`
+- `org.gnome.TextEditor.svg`
+- `org.inkscape.Inkscape.svg`
+- `org.mozilla.Thunderbird.svg`
+- `vlc.svg`
+
+### 16x16/places/（11 个）
+
+- `folder-documents.svg`
+- `folder-download.svg`
+- `folder-music.svg`
+- `folder-pictures.svg`
+- `folder-remote.svg`
+- `folder-videos.svg`
+- `folder.svg`
+- `user-desktop.svg`
+- `user-home.svg`
+- `user-trash-full.svg`
+- `user-trash.svg`
+
+### 16x16/mimetypes/（11 个）
+
+- `application-pdf.svg`
+- `application-x-executable.svg`
+- `audio-x-generic.svg`
+- `font-x-generic.svg`
+- `image-x-generic.svg`
+- `package-x-generic.svg`
+- `text-x-generic.svg`
+- `video-x-generic.svg`
+- `x-office-document.svg`
+- `x-office-presentation.svg`
+- `x-office-spreadsheet.svg`
+
+### 16x16/devices/（2 个）
+
+- `drive-harddisk.svg`
+- `drive-removable-media.svg`

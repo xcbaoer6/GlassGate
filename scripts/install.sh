@@ -21,6 +21,17 @@ warn() { echo "!! $*" >&2; FAILURES+=("$*"); }
 THEME_DIR="$HOME/.local/share/themes/GlassGate"
 ICON_DIR="$HOME/.local/share/icons/GlassGate"
 BG_DIR="$HOME/.local/share/backgrounds"
+# 安装前设置备份（仅存用户本地状态目录，绝不进仓）：卸载时据此写回。
+STATE_DIR="$HOME/.local/state/glassgate"
+BACKUP_FILE="$STATE_DIR/preinstall-backup.conf"
+
+# 写备份：只在备份不存在时写——重复安装不许覆盖掉真正的原始值（幂等）。
+backup_once() {
+  # $1=key  $2=value
+  [ -f "$BACKUP_FILE" ] && grep -q "^$1=" "$BACKUP_FILE" && return 0
+  mkdir -p "$STATE_DIR" || return 1
+  printf '%s=%s\n' "$1" "$2" >> "$BACKUP_FILE"
+}
 
 # ---------- 1. 主题（GTK + Shell 合并目录） ----------
 step "[1/5] 安装主题到 $THEME_DIR"
@@ -72,12 +83,48 @@ if command -v gsettings >/dev/null 2>&1; then
   else
     echo "    未检测到 Inter 字体，跳过字体设置（可自行安装 Inter 后重跑）"
   fi
-  # Shell 主题：装了 User Themes 扩展才设
-  if gnome-extensions list 2>/dev/null | grep -qx "user-theme@gnome-shell-extensions.gcampax.github.com"; then
-    gnome-extensions enable "user-theme@gnome-shell-extensions.gcampax.github.com" 2>/dev/null || true
+  # Shell 主题：User Themes 扩展检测以磁盘实查为主——东京机实测
+  # `gnome-extensions list` 输出为空、误判未装，导致 Shell 主题被跳过。
+  # 两个标准安装路径任一存在即视为可用；命令行只作兜底。
+  USER_THEME_ID="user-theme@gnome-shell-extensions.gcampax.github.com"
+  user_theme_found=""
+  if [ -d "$HOME/.local/share/gnome-shell/extensions/$USER_THEME_ID" ] \
+     || [ -d "/usr/share/gnome-shell/extensions/$USER_THEME_ID" ]; then
+    user_theme_found="disk"
+  elif command -v gnome-extensions >/dev/null 2>&1 \
+     && gnome-extensions list 2>/dev/null | grep -qx "$USER_THEME_ID"; then
+    user_theme_found="cli"
+  fi
+  if [ -n "$user_theme_found" ]; then
+    gnome-extensions enable "$USER_THEME_ID" 2>/dev/null || true
     gsettings set org.gnome.shell.extensions.user-theme name 'GlassGate' || warn "Shell 主题设置失败"
   else
-    echo "    未检测到 User Themes 扩展，跳过 Shell 主题设置（装上扩展后重跑本脚本即可）"
+    warn "未检测到 User Themes 扩展：Shell 主题未启用（顶栏/Dock/弹窗样式不会生效）——装上扩展后重跑本脚本即可"
+  fi
+  # 默认收藏夹（Dock 构成）：macOS 式核心集——文件第一、其余按高频序。
+  # 只在当前值为空、仍是发行版默认、或已是本脚本写过的值时才写；
+  # 用户已自定义则跳过并说明。原值先备份，卸载时写回。
+  GG_FAVORITES="['org.gnome.Nautilus.desktop', 'firefox.desktop', 'org.gnome.Terminal.desktop', 'org.gnome.TextEditor.desktop', 'org.gnome.Calculator.desktop', 'org.gnome.Settings.desktop', 'org.gnome.Software.desktop']"
+  cur_favorites="$(gsettings get org.gnome.shell favorite-apps 2>/dev/null || echo '')"
+  backup_once "favorite-apps" "$cur_favorites" || warn "收藏夹原值备份失败"
+  favorites_is_default=0
+  case "$cur_favorites" in
+    ""|"@as []"|"[]") favorites_is_default=1 ;;
+  esac
+  # 已知发行版默认（GNOME 上游 / Ubuntu 24.04 / Fedora 40 一带口径，命中即视为未自定义）
+  for known_default in \
+    "['org.gnome.Nautilus.desktop', 'org.gnome.Software.desktop']" \
+    "['firefox.desktop', 'org.gnome.Thunderbird.desktop', 'org.gnome.Nautilus.desktop', 'org.gnome.Rhythmbox3.desktop', 'org.gnome.LibreOffice.Writer.desktop', 'org.gnome.Software.desktop', 'org.gnome.Yelp.desktop']" \
+    "['firefox.desktop', 'org.mozilla.Thunderbird.desktop', 'org.gnome.Nautilus.desktop', 'org.gnome.Rhythmbox3.desktop', 'org.gnome.LibreOffice.Writer.desktop', 'org.gnome.Software.desktop', 'org.gnome.Yelp.desktop', 'org.gnome.Trash.desktop']" \
+    ; do
+    [ "$cur_favorites" = "$known_default" ] && favorites_is_default=1
+  done
+  if [ "$cur_favorites" = "$GG_FAVORITES" ]; then
+    echo "    Dock 收藏夹已是 GlassGate 默认集，跳过（幂等）"
+  elif [ "$favorites_is_default" -eq 1 ]; then
+    gsettings set org.gnome.shell favorite-apps "$GG_FAVORITES" || warn "Dock 收藏夹设置失败"
+  else
+    echo "    Dock 收藏夹已被用户自定义，跳过不覆盖（当前值：$cur_favorites）"
   fi
   # Dock：底部、居中、不拉满、自动隐藏（dash-to-dock 与 Ubuntu Dock 同 schema）
   for schema in org.gnome.shell.extensions.dash-to-dock; do
@@ -87,8 +134,14 @@ if command -v gsettings >/dev/null 2>&1; then
       gsettings set $schema dock-fixed false || true
       gsettings set $schema autohide true || true
       gsettings set $schema intellihide true || true
-      gsettings set $schema dash-max-icon-size 48 || true
+      gsettings set $schema dash-max-icon-size 40 || true
       gsettings set $schema show-trash false || true
+      # 「显示应用」钮到 Dock 首位附近（对应 macOS 构成里 Apps 第二的顺序感）
+      if gsettings list-keys $schema 2>/dev/null | grep -qx "show-apps-at-top"; then
+        cur_sat="$(gsettings get $schema show-apps-at-top 2>/dev/null || echo '')"
+        backup_once "show-apps-at-top" "$cur_sat" || true
+        gsettings set $schema show-apps-at-top true || true
+      fi
     fi
   done
 else

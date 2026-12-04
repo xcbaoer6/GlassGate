@@ -111,6 +111,8 @@
 | `dock.padding` | 8 px |
 | `dock.gap` | 9 px（Part 0 修订：原 6 → 9，据 UI Kit 节距 45 = 图标 36 + gap 9） |
 | `dock.margin.bottom` | 4 px（Part 0 新增：UI Kit 示例中 Dock 盘底距屏底 4） |
+| `dock.running-dot` | #707070（Part 3 新增登记：《保真清单》§2 转录值——运行指示点色，随盘明暗自适应观感；深色盘上取 `color.label.on-dark` alpha 档 rgba(245,245,247,0.75)，与既有 `.app-grid-running-dot` 一致） |
+| `dock.running-dot.size` | 4 px（Part 3 新增登记：《保真清单》§2：指示点 4×4，距图标 3） |
 | `space.unit` | 4 px（全部间距取其整数倍） |
 | `appgrid.icon.size` | 64 px（Part 1 新增：应用网格图标基准档；写在 `.overview-icon` 节点上——GNOME 46 的 BaseIcon 只从该节点读 icon-size，网格内实际档位由布局按页面尺寸在 96/64/48/32/24/16 中取能装下的最大档） |
 | `appgrid.spacing` | 12 px（Part 1 新增：`.icon-grid` row/column-spacing = space.unit ×3，上游 GNOME 46 量级） |

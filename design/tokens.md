@@ -20,7 +20,7 @@
 | `radius.window` | 10 px | 窗口圆角（27 增量：由 Tahoe 的 16–20 收紧至 10，全系统一个数） |
 | `radius.popover` | 10 px | 菜单、弹窗、通知，与 window 同值 = 「统一」的字面落实 |
 | `radius.button` | 6 px | 按钮、输入框 |
-| `radius.dock` | 18 px @实尺寸 | Dock 浮层圆角 |
+| `radius.dock` | 15 px @实尺寸 | Dock 浮层圆角（Part 0 修订：原 18 → 15，据 macOS 27 UI Kit 转录 corners 15） |
 | `radius.folder-tab` | 6 px @256 | 文件夹凸耳圆角 |
 
 ## 3. 玻璃材质（液态玻璃近似层）
@@ -50,7 +50,24 @@
 | `color.label.secondary` | rgba(60,60,67,0.60) | 浅色底次级文字 |
 | `color.success` | #30D158 | 状态绿 |
 | `color.warning` | #FFD60A | 状态黄 |
-| `color.danger` | #FF453A | 状态红（信号灯组与 danger 同源） |
+| `color.danger` | #FF453A | 状态红（注意：信号灯**不**与 danger 同源，见下方信号灯专组） |
+
+### 信号灯专组（titlebutton，Part 0 保真清单补登，2026-12-05）
+
+> 出处：macOS 信号灯确切色值多源一致（Parfait / trace-ui 实现文档转录苹果规格）；
+> 与上方 iOS 语义状态色 danger #FF453A / warning #FFD60A / success #30D158 **三个全对不上**，
+> 故独立成组，CSS 画信号灯只许引用本组，不许拿状态色充数。详见内部《保真清单》§3（debug/参考/）。
+
+| 令牌 | 值 | 说明 |
+|---|---|---|
+| `titlebutton.close` | #FF5F57 | 关窗（红） |
+| `titlebutton.minimize` | #FEBC2E | 最小化（黄） |
+| `titlebutton.maximize` | #28C840 | 全屏/缩放（绿） |
+| `titlebutton.inactive.light` | #D6D6D6 | 非活动窗口三钮统一灰（浅色档；「变灰」行为为规格值，具体灰阶为通行实现近似值） |
+| `titlebutton.inactive.dark` | #5A5A5E | 非活动窗口三钮统一灰（深色档，近似值） |
+| `titlebutton.glyph` | rgba(0,0,0,0.55) | 悬停符号色（深色符号压亮底；符号只在悬停组态出现，平时不许常驻） |
+| `titlebutton.size` | 12 px | 圆点直径 |
+| `titlebutton.spacing` | 8 px | 组内间距（左边距 12 px） |
 
 ## 5. 图标内部渐变与高光（光源：正上方）
 
@@ -89,10 +106,11 @@
 
 | 令牌 | 值 |
 |---|---|
-| `shell.topbar.height` | 34 px |
-| `dock.icon.size` | 48 px（样张验收档） |
+| `shell.topbar.height` | 34 px（Part 0 复核后保留：目标内容行 24pt 与 GNOME 图标点击区冲突，验收看构成不看此数，见《保真清单》§1） |
+| `dock.icon.size` | 40 px（Part 0 修订：原 48 → 40；27 UI Kit 默认档 36 @1512pt 逻辑宽，40 为 GNOME 常见逻辑宽下的等效验收档——项目决定，非苹果原值） |
 | `dock.padding` | 8 px |
-| `dock.gap` | 6 px |
+| `dock.gap` | 9 px（Part 0 修订：原 6 → 9，据 UI Kit 节距 45 = 图标 36 + gap 9） |
+| `dock.margin.bottom` | 4 px（Part 0 新增：UI Kit 示例中 Dock 盘底距屏底 4） |
 | `space.unit` | 4 px（全部间距取其整数倍） |
 
 ## 9. 派生色登记（CSS 实测盘点后补登，2026-12-05 深审修复）

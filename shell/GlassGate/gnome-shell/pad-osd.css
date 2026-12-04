@@ -1,0 +1,38 @@
+/* GlassGate — pad-osd.css (drawing tablet OSD)
+ *
+ * Structure derived from MacTahoe-gtk-theme (MIT License; see the
+ * repository NOTICE file), which ships this file alongside gnome-shell.css.
+ * Colours follow GlassGate design tokens (design/tokens.md):
+ * ink #0B1026 for strokes, label #1D1D1F / light surfaces for fills.
+ */
+
+.Leader {
+    stroke-width: .5 !important;
+    stroke: #0B1026;
+    fill: none !important;
+}
+
+.Button {
+    stroke-width: .25;
+    stroke: #F5F5F7;
+    fill: #F5F5F7;
+}
+
+.Ring {
+    stroke-width: .5 !important;
+    stroke: #0B1026 !important;
+    fill: none !important;
+}
+
+.Label {
+    stroke: none !important;
+    stroke-width: .1 !important;
+    font-size: .1 !important;
+    fill: transparent !important;
+}
+
+.TouchStrip, .TouchRing {
+    stroke-width: .1 !important;
+    stroke: #F5F5F7 !important;
+    fill: #0B1026 !important;
+}

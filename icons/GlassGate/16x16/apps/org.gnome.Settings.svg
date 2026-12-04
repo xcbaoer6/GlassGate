@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- GlassGate 16px simplified: org.gnome.Settings (simplified from samples/settings.svg gear: solid gear, no gloss). Solid shapes, bold strokes, no gloss/decoration (tokens optical-size 16). Original drawing by the GlassGate project (GPL-3.0); drawn from scratch, not copied from Apple or any vendor asset. -->
+  <path d="M205.8 141.6 L225.2 151.3 L213.3 180.2 L192.6 173.4 L183.9 183.9 L173.4 192.6 L180.2 213.3 L151.3 225.2 L141.6 205.8 L128.0 207.0 L114.4 205.8 L104.7 225.2 L75.8 213.3 L82.6 192.6 L72.1 183.9 L63.4 173.4 L42.7 180.2 L30.8 151.3 L50.2 141.6 L49.0 128.0 L50.2 114.4 L30.8 104.7 L42.7 75.8 L63.4 82.6 L72.1 72.1 L82.6 63.4 L75.8 42.7 L104.7 30.8 L114.4 50.2 L128.0 49.0 L141.6 50.2 L151.3 30.8 L180.2 42.7 L173.4 63.4 L183.9 72.1 L192.6 82.6 L213.3 75.8 L225.2 104.7 L205.8 114.4 L207.0 128.0 Z" fill="#8E8E93" stroke="#8E8E93" stroke-width="14" stroke-linejoin="round"/>
+  <circle cx="128" cy="128" r="36" fill="#FFFFFF"/>
+</svg>

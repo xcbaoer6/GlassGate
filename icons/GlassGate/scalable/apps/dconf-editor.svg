@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- GlassGate original icon: ca.desrt.dconf-editor. Tokens: canvas.icon 256, radius.app-icon 57@256, icon.gradient.angle 180deg, icon.gloss white .38->0@45%, icon.inner-line white .35, no baked shadow. Original drawing by the GlassGate project (GPL-3.0); drawn from scratch, not copied from Apple or any vendor asset. dconf Editor: a settings tree of nodes with toggle switches on its branches. -->
+  <defs>
+    <linearGradient id="base" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5E5CE6"/><stop offset="1" stop-color="#2B3A8F"/></linearGradient>
+    <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.38"/><stop offset="0.45" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
+    <clipPath id="clip"><rect x="28" y="28" width="200" height="200" rx="57"/></clipPath>
+  </defs>
+  <rect x="28" y="28" width="200" height="200" rx="57" fill="url(#base)"/>
+  <path d="M74 62 V194 M74 96 H108 M74 146 H108" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" fill="none"/>
+  <circle cx="74" cy="62" r="13" fill="#FFD60A"/>
+  <rect x="108" y="80" width="66" height="32" rx="16" fill="#30D158"/>
+  <circle cx="158" cy="96" r="11" fill="#FFFFFF"/>
+  <rect x="108" y="130" width="66" height="32" rx="16" fill="#8E8E93"/>
+  <circle cx="124" cy="146" r="11" fill="#FFFFFF"/>
+  <rect x="108" y="180" width="66" height="32" rx="16" fill="#5AC8FA"/>
+  <circle cx="158" cy="196" r="11" fill="#FFFFFF"/>
+  <g clip-path="url(#clip)"><rect x="28" y="28" width="200" height="96" fill="url(#gloss)"/></g>
+  <path d="M85 29.5 H171" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round"/>
+</svg>

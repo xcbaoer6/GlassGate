@@ -1,16 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
-  <!-- GlassGate original icon. Tokens: canvas.icon 256, radius.app-icon 57@256, icon.gradient.angle 180deg, icon.gloss white .38->0@45%, icon.inner-line white .35, no baked shadow. Original document icon: blue document with text lines. -->
+  <!-- GlassGate original icon: libreoffice. Tokens: canvas.icon 256, radius.app-icon 57@256, icon.gradient.angle 180deg, icon.gloss white .38->0@45%, icon.inner-line white .35, no baked shadow. Original drawing by the GlassGate project (GPL-3.0); drawn from scratch, not copied from Apple or any vendor asset. LibreOffice suite (generic entry): a family of documents in Writer blue, Calc green and Impress orange fanned behind one white sheet; not the Writer icon. -->
   <defs>
-    <linearGradient id="base" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4A90E2"/><stop offset="1" stop-color="#185ABD"/></linearGradient>
+    <linearGradient id="base" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9E9EE"/><stop offset="1" stop-color="#AEAEB2"/></linearGradient>
     <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.38"/><stop offset="0.45" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
     <clipPath id="clip"><rect x="28" y="28" width="200" height="200" rx="57"/></clipPath>
-    
   </defs>
   <rect x="28" y="28" width="200" height="200" rx="57" fill="url(#base)"/>
-  
-  <path d="M78 44 H158 L182 68 V212 H78Z" fill="#FFFFFF"/>
-  <path d="M158 44 V68 H182Z" fill="#BFD9F5"/>
-  <g fill="#185ABD"><rect x="94" y="92" width="72" height="10" rx="5"/><rect x="94" y="114" width="72" height="10" rx="5" opacity="0.65"/><rect x="94" y="136" width="72" height="10" rx="5" opacity="0.65"/><rect x="94" y="158" width="44" height="10" rx="5" opacity="0.65"/></g>
+  <rect x="52" y="66" width="86" height="118" rx="10" fill="#30A46C" transform="rotate(-10 95 125)"/>
+  <rect x="120" y="66" width="86" height="118" rx="10" fill="#E07B2A" transform="rotate(10 163 125)"/>
+  <path d="M84 46 H158 L176 64 V210 H84 Z" fill="#FFFFFF"/>
+  <path d="M158 46 V64 H176 Z" fill="#BFD9F5"/>
+  <rect x="99" y="84" width="62" height="11" rx="5.5" fill="#185ABD"/>
+  <rect x="99" y="107" width="62" height="11" rx="5.5" fill="#30A46C"/>
+  <rect x="99" y="130" width="62" height="11" rx="5.5" fill="#E07B2A"/>
+  <g><circle cx="105" cy="172" r="9" fill="#185ABD"/><circle cx="130" cy="172" r="9" fill="#30A46C"/><circle cx="155" cy="172" r="9" fill="#E07B2A"/></g>
   <g clip-path="url(#clip)"><rect x="28" y="28" width="200" height="96" fill="url(#gloss)"/></g>
   <path d="M85 29.5 H171" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round"/>
 </svg>

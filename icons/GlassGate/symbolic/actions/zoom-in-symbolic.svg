@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+  <!-- GlassGate symbolic: zoom-in-symbolic. Monochrome symbolic icon: solid fill #000 (currentColor semantics), thick strokes equivalent to &gt;=22px @256, no gradient, no gloss -->
+  <g fill="#000"><circle cx="7" cy="7" r="4.6" fill="none" stroke="#000" stroke-width="2"/><path d="M10.4 10.4 L14.8 14.8" stroke="#000" stroke-width="2.2" stroke-linecap="round"/><path d="M7 4.8 V9.2 M4.8 7 H9.2" stroke="#000" stroke-width="1.7" stroke-linecap="round"/></g>
+</svg>

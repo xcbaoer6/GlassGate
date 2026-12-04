@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- GlassGate 16px simplified: org.gnome.Terminal (simplified from samples/terminal.svg: solid dark tile, bold prompt, no gloss/scanlines). Solid shapes, bold strokes, no gloss/decoration (tokens optical-size 16). Original drawing by the GlassGate project (GPL-3.0); drawn from scratch, not copied from Apple or any vendor asset. -->
+  <rect x="24" y="24" width="208" height="208" rx="48" fill="#1C1C22"/>
+  <polyline points="72,84 118,126 72,168" fill="none" stroke="#30D158" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="128" y1="170" x2="184" y2="170" stroke="#FFFFFF" stroke-width="24" stroke-linecap="round"/>
+</svg>

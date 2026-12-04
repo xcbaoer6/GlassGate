@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- GlassGate original icon: org.gnome.Baobab. Tokens: canvas.icon 256, radius.app-icon 57@256, icon.gradient.angle 180deg, icon.gloss white .38->0@45%, icon.inner-line white .35, no baked shadow. Original drawing by the GlassGate project (GPL-3.0); drawn from scratch, not copied from Apple or any vendor asset. Disk usage analyzer: segmented ring chart (donut) in accent/success/warning/danger on a light disc. -->
+  <defs>
+    <linearGradient id="base" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A3A44"/><stop offset="1" stop-color="#1C1C24"/></linearGradient>
+    <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.38"/><stop offset="0.45" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
+    <clipPath id="clip"><rect x="28" y="28" width="200" height="200" rx="57"/></clipPath>
+  </defs>
+  <rect x="28" y="28" width="200" height="200" rx="57" fill="url(#base)"/>
+  <circle cx="128" cy="128" r="76" fill="#FFFFFF"/>
+  <circle cx="128" cy="128" r="62" fill="none" stroke="#0A84FF" stroke-width="26"/>
+  <path d="M128 66 A62 62 0 0 1 182 97" fill="none" stroke="#30D158" stroke-width="26"/>
+  <path d="M190 128 A62 62 0 0 1 159 182" fill="none" stroke="#FFD60A" stroke-width="26"/>
+  <path d="M66 128 A62 62 0 0 1 84 84" fill="none" stroke="#FF453A" stroke-width="26"/>
+  <circle cx="128" cy="128" r="30" fill="#E8F1FC"/>
+  <circle cx="128" cy="128" r="10" fill="#1D1D1F"/>
+  <g clip-path="url(#clip)"><rect x="28" y="28" width="200" height="96" fill="url(#gloss)"/></g>
+  <path d="M85 29.5 H171" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round"/>
+</svg>

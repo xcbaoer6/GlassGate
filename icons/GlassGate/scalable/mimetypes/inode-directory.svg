@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
-  <!-- GlassGate sample: folder. Original drawing, tokens: icon.folder.back/front, radius.folder-tab 6 -->
+  <!-- GlassGate original: inode-directory (directory node mimetype). Borrows the places/folder.svg artwork: a directory node is a folder, so the folder drawing is reused here under the mimetype name; tokens: icon.folder.back/front, radius.folder-tab 6 -->
   <defs>
     <linearGradient id="back" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#4FB6F5"/>

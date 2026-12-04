@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
-  <!-- GlassGate: folder-music (note badge, violet tint). Folder family: same geometry as samples/folder.svg (back/front/gloss/tab r6), badge/tint swapped. -->
+  <!-- GlassGate: folder-music (note badge, violet tint). Folder family: same geometry as places/folder.svg (back/front/gloss/tab r6), badge/tint swapped. -->
   <defs>
     <linearGradient id="back" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#B18CFF"/><stop offset="1" stop-color="#7D3FE0"/>

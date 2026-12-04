@@ -36,14 +36,14 @@
 | `glass.edge.side` | 1px solid rgba(255,255,255,0.18) | 侧边描边（深色下 0.12） |
 | `glass.inner` | inset 0 -12px 24px rgba(10,16,40,0.08) | 玻璃内阴影（下沉感） |
 
-## 4. 色板（锚：深蓝紫壁纸系）
+## 4. 色板（锚：壁纸左暖右冷——浅色版沙金/米色占左半 → 柔灰 → 灰蓝 → 右端靛蓝，紫只作过渡带；深色版深靛蓝场 + 银蓝高光。口径以《保真清单》§8 为准，壁纸取色只许引用下方 wallpaper.* 专组）
 
 | 令牌 | 值 | 用途 |
 |---|---|---|
-| `color.ink` | #0B1026 | 壁纸深空底、深色玻璃描边基 |
-| `color.indigo` | #2B3A8F | 壁纸渐变中段 |
-| `color.violet` | #6D4AC8 | 壁纸渐变亮段 |
-| `color.magenta` | #B04A9E | 壁纸渐变点缀（≤15% 面积） |
+| `color.ink` | #0B1026 | 深空底色基、深色玻璃描边基（壁纸深色版最深场 = `wallpaper.dark.deep`，同值） |
+| `color.indigo` | #2B3A8F | 通用靛蓝；壁纸深色版中段瓣色同值（`wallpaper.dark.indigo`），浅色版右端靛蓝场见 `wallpaper.light.indigo` |
+| `color.violet` | #6D4AC8 | 通用点缀紫；**壁纸内不许直接用此值成面**，只许以 wallpaper.*.violet-band 的低饱和过渡带形态出现 |
+| `color.magenta` | #B04A9E | 通用点缀（≤15% 面积）；**壁纸内禁用**——品红在壁纸里只许是过渡带的低饱和紫，永不成面（《保真清单》§8 硬禁区） |
 | `color.accent` | #0A84FF | 系统强调蓝（链接、选中、进度） |
 | `color.accent.top` | #5AC8FA | 强调蓝渐变顶（图标内蓝面积的统一光源方向） |
 | `color.label` | #1D1D1F | 浅色底主文字 |
@@ -51,6 +51,37 @@
 | `color.success` | #30D158 | 状态绿 |
 | `color.warning` | #FFD60A | 状态黄 |
 | `color.danger` | #FF453A | 状态红（注意：信号灯**不**与 danger 同源，见下方信号灯专组） |
+
+### 壁纸专组（wallpaper.*，Part 5 新增，2026-12-05）
+
+> 出处：《保真清单》§8——官方 Golden Gate 抽象壁纸为层叠花瓣/折纸式大曲线，
+> 浅色版左暖沙金/米色 → 柔灰 → 右深靛蓝，紫只是过渡带；深色版深靛蓝 + 银蓝高光。
+> 本组是壁纸的唯一取色源：SVG 源稿（wallpapers/*.svg）中的渐变停靠色只许取自本组，
+> 不许在源稿里另写未登记色值。构图纪律：大形个位数、边缘柔和融合；
+> **面积纪律：紫带（violet-band）只作两段主色之间的窄过渡，合计 ≤10% 画面；
+> 品红（color.magenta）在壁纸内为零面积。**
+
+浅色版（左暖右冷，停靠色按画面自左向右）：
+
+| 令牌 | 值 | 构图位置与面积纪律 |
+|---|---|---|
+| `wallpaper.light.sand` | #EAC98F | 左端暖沙金场，左侧主色，约占左 1/3 |
+| `wallpaper.light.beige` | #F2E7D3 | 左中暖米色高光瓣面，沙金向柔灰的缓冲，约 15–20% |
+| `wallpaper.light.grey` | #D9D7D8 | 中央柔灰过渡场，约 15–20% |
+| `wallpaper.light.violet-band` | #A79BC4 | 柔灰与灰蓝之间的低饱和紫过渡带，窄带 ≤10%，不许扩成面 |
+| `wallpaper.light.bluegrey` | #8FA3BE | 右中灰蓝瓣面，约 15% |
+| `wallpaper.light.indigo` | #2C3A75 | 右端深靛蓝场，右侧主色，约占右 1/4 |
+
+深色版（同一构图骨架换材质：深靛蓝场 + 银蓝高光边 + 紫只在过渡带）：
+
+| 令牌 | 值 | 构图位置与面积纪律 |
+|---|---|---|
+| `wallpaper.dark.deep` | #0B1026 | 最深场（同 `color.ink`），下半与边缘的主底，约 35% |
+| `wallpaper.dark.base` | #131A3D | 深靛蓝基底场，全幅打底 |
+| `wallpaper.dark.indigo` | #2B3A8F | 中段瓣面靛蓝（同 `color.indigo`），约 20% |
+| `wallpaper.dark.sheen` | #46588F | 瓣面银蓝倾向的中间调，柔光带，约 15% |
+| `wallpaper.dark.violet-band` | #5A4A8A | 低饱和紫过渡带，窄带 ≤10%，不许扩成面 |
+| `wallpaper.dark.silver` | #B9C8E4 | 银蓝高光：只许出现在瓣形交界的细高光边与柔光晕，线/带状，≤5% |
 
 ### 信号灯专组（titlebutton，Part 0 保真清单补登，2026-12-05）
 

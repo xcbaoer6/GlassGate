@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
-  <!-- GlassGate 16px simplified: solid bin + paper balls. -->
-  <g fill="#E9E9EE" stroke="#8E8E93" stroke-width="6"><circle cx="94" cy="62" r="20"/><circle cx="132" cy="48" r="23"/><circle cx="168" cy="64" r="17"/></g>
-  <rect x="56" y="78" width="144" height="18" rx="9" fill="#8E8E93"/>
-  <path d="M70 96 H186 L176 210 Q174 230 152 230 H104 Q82 230 80 210 Z" fill="#AEAEB2"/>
-  <g stroke="#FFFFFF" stroke-width="11" stroke-linecap="round"><path d="M106 122 L109 200"/><path d="M128 122 V202"/><path d="M150 122 L147 200"/></g>
+  <!-- GlassGate 16px simplified: open mesh basket + crumpled paper balls above the rim. Same basket as scalable user-trash-full. -->
+  <g fill="#E9E9EE" stroke="#8E8E93" stroke-width="7"><circle cx="94" cy="52" r="21"/><circle cx="130" cy="40" r="24"/><circle cx="166" cy="54" r="18"/></g>
+  <path d="M62 96 H194 L184 214 Q182 234 160 234 H96 Q74 234 72 214 Z" fill="#B4BECB"/>
+  <g stroke="#FFFFFF" stroke-width="13" stroke-linecap="round"><path d="M102 124 L106 206"/><path d="M128 124 V208"/><path d="M154 124 L150 206"/></g>
+  <rect x="44" y="74" width="168" height="22" rx="11" fill="#8E8E93"/>
 </svg>

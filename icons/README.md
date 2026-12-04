@@ -29,13 +29,28 @@ icons/GlassGate/
   16px 关键图标单独简化并过目，不许只靠缩放。
 - symbolic 图标无渐变无高光，粗线实心，随系统前景色染色。
 
+## 别名台账（同图多名，逐个登记）
+
+别名一律同文件复制（仅文件头注释改记别名名），不许用符号链接，
+不许让别名指到语义不同的图。已登记的别名族：
+
+- 帮助族（同一张蓝底白圆问号图）：`help-browser`（主名）、`org.gnome.Help`、
+  `org.gnome.Yelp`、`yelp`——GNOME 帮助的 .desktop 请求 `org.gnome.Yelp`，
+  此名曾缺位导致 Dock 回落 Adwaita 救生圈图标，Part 4 已补齐。
+- 废纸篓族：`user-trash` = `trashcan_empty`；`user-trash-full` = `trashcan_full`
+  （Part 4 重画为无盖银灰网格篓后两名同步换新）。
+- 显示应用族（非别名、分工两件）：`view-app-grid-symbolic`（symbolic/actions，
+  GNOME Shell / dash-to-dock / ubuntu-dock 的 show-apps 钮实际解析名，单色网格）
+  与 `view-app-grid`（scalable/apps，彩色版，银灰 squircle + 彩色小方块阵列）；
+  另有 `16x16/apps/view-app-grid.svg` 光学简化版。
+
 ## 16px 专用简化版名录（对账单）
 
 修复后 `icons/GlassGate/16x16/` 四个目录的全部文件名，逐个列全，
 作为以后审计的对账单（由 `ls` 生成，增删 16px 图标时同步更新本节）：
 
 
-### 16x16/apps/（15 个）
+### 16x16/apps/（16 个）
 
 - `chromium.svg`
 - `code.svg`
@@ -51,6 +66,7 @@ icons/GlassGate/
 - `org.gnome.TextEditor.svg`
 - `org.inkscape.Inkscape.svg`
 - `org.mozilla.Thunderbird.svg`
+- `view-app-grid.svg`
 - `vlc.svg`
 
 ### 16x16/places/（11 个）

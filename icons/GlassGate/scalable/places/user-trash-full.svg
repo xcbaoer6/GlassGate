@@ -1,22 +1,30 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
-  <!-- GlassGate: user-trash-full. Translucent glass bin, token glass fills. -->
+  <!-- GlassGate original icon: user-trash-full. Same open silver wire-mesh basket as user-trash, filled: crumpled paper balls pile above the rim so full vs empty reads at a glance. Tokens: canvas.icon 256, icon.gradient.angle 180, icon.gloss white .38->0 @45%, icon.gear.base silver #C7C7CC->#8E8E93 for the rim, glass fills for the body. Original drawing by the GlassGate project (GPL-3.0); drawn from scratch, not copied from Apple or any vendor asset. -->
   <defs>
     <linearGradient id="bin" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#F6F6FA" stop-opacity="0.75"/><stop offset="1" stop-color="#B9C4D6" stop-opacity="0.62"/>
+      <stop offset="0" stop-color="#F6F6FA" stop-opacity="0.80"/><stop offset="1" stop-color="#B9C4D6" stop-opacity="0.65"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#C7C7CC"/><stop offset="1" stop-color="#8E8E93"/>
     </linearGradient>
     <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.38"/>
-      <stop offset="0.45" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.38"/><stop offset="0.45" stop-color="#FFFFFF" stop-opacity="0"/>
     </linearGradient>
+    <clipPath id="body"><path d="M56 92 H200 L188 208 Q186 226 168 226 H88 Q70 226 68 208 Z"/></clipPath>
   </defs>
-  <g fill="#FFFFFF" stroke="#C7C7CC" stroke-width="3">
-    <circle cx="96" cy="66" r="17"/><circle cx="132" cy="54" r="20"/><circle cx="166" cy="68" r="15"/>
+  <path d="M56 92 H200 L188 208 Q186 226 168 226 H88 Q70 226 68 208 Z" fill="url(#bin)"/>
+  <g clip-path="url(#body)">
+    <g stroke="#7A8699" stroke-width="6" stroke-linecap="round" opacity="0.8">
+      <path d="M84 96 L95 222"/><path d="M106 96 L112 222"/><path d="M128 96 V222"/>
+      <path d="M150 96 L144 222"/><path d="M172 96 L161 222"/>
+      <path d="M52 136 H204"/><path d="M52 178 H204"/>
+    </g>
+    <rect x="56" y="92" width="144" height="52" fill="url(#gloss)"/>
   </g>
-  <rect x="62" y="78" width="132" height="14" rx="7" fill="#8E8E93"/>
-  <rect x="106" y="62" width="44" height="14" rx="7" fill="#AEAEB2"/>
-  <path d="M74 92 H182 L172 208 Q170 226 152 226 H104 Q86 226 84 208 Z" fill="url(#bin)" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="2"/>
-  <g stroke="#7A8699" stroke-width="7" stroke-linecap="round" opacity="0.55">
-    <path d="M104 116 L107 202"/><path d="M128 116 V204"/><path d="M152 116 L149 202"/>
+  <path d="M56 92 H200 L188 208 Q186 226 168 226 H88 Q70 226 68 208 Z" fill="none" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="2"/>
+  <g fill="#FFFFFF" stroke="#AEAEB2" stroke-width="3">
+    <circle cx="94" cy="66" r="19"/><circle cx="130" cy="52" r="23"/><circle cx="165" cy="68" r="16"/>
   </g>
-  <path d="M74 92 H182 L179 128 H77 Z" fill="url(#gloss)"/>
+  <rect x="50" y="80" width="156" height="20" rx="10" fill="url(#rim)"/>
+  <path d="M64 82.5 H192" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round"/>
 </svg>

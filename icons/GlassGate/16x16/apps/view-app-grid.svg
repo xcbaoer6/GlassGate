@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- GlassGate original icon: view-app-grid [16px simplified: solid silver squircle, bold 3x3 colour tiles, no gloss]. Tokens: canvas.icon 256, radius.app-icon 57@256; tile colours from design/tokens.md palette. Original drawing by the GlassGate project (GPL-3.0); drawn from scratch, not copied from Apple or any vendor asset. -->
+  <rect x="16" y="16" width="224" height="224" rx="57" fill="#C7C7CC"/>
+  <g>
+    <rect x="38" y="38" width="52" height="52" rx="13" fill="#FF453A"/>
+    <rect x="102" y="38" width="52" height="52" rx="13" fill="#FF9F0A"/>
+    <rect x="166" y="38" width="52" height="52" rx="13" fill="#FFD60A"/>
+    <rect x="38" y="102" width="52" height="52" rx="13" fill="#30D158"/>
+    <rect x="102" y="102" width="52" height="52" rx="13" fill="#5AC8FA"/>
+    <rect x="166" y="102" width="52" height="52" rx="13" fill="#0A84FF"/>
+    <rect x="38" y="166" width="52" height="52" rx="13" fill="#6D4AC8"/>
+    <rect x="102" y="166" width="52" height="52" rx="13" fill="#B04A9E"/>
+    <rect x="166" y="166" width="52" height="52" rx="13" fill="#1293E8"/>
+  </g>
+</svg>

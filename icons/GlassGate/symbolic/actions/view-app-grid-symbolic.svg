@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- GlassGate symbolic: view-app-grid-symbolic (the name GNOME Shell / dash-to-dock / ubuntu-dock resolve for the show-apps button). Monochrome symbolic icon: solid fill #000 (currentColor semantics), no gradient, no gloss. Geometry parameterised on the 256 canvas per design/tokens.md optical-size rules: 3x3 grid of rounded squares, tile 48, gap 24, corner 12, grid spans 32..224. Original drawing by the GlassGate project (GPL-3.0). -->
+  <g fill="#000">
+    <rect x="32" y="32" width="48" height="48" rx="12"/>
+    <rect x="104" y="32" width="48" height="48" rx="12"/>
+    <rect x="176" y="32" width="48" height="48" rx="12"/>
+    <rect x="32" y="104" width="48" height="48" rx="12"/>
+    <rect x="104" y="104" width="48" height="48" rx="12"/>
+    <rect x="176" y="104" width="48" height="48" rx="12"/>
+    <rect x="32" y="176" width="48" height="48" rx="12"/>
+    <rect x="104" y="176" width="48" height="48" rx="12"/>
+    <rect x="176" y="176" width="48" height="48" rx="12"/>
+  </g>
+</svg>

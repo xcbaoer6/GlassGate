@@ -9,3 +9,5 @@ debug/
 .DS_Store
 *.local
 local-state/
+__pycache__/
+*.pyc

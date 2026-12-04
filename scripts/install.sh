@@ -1,102 +1,107 @@
 #!/usr/bin/env bash
 # ============================================================
-# GlassGate scripts/install.sh —— 当前为【垫底版】
-# 装的是上游 MacTahoe 主题/图标 + WhiteSur 光标（均为垫底，见 NOTICE），
-# 待 GlassGate 自有资产（gtk/ shell/ icons/ cursors/ wallpapers/）落地后，
-# 本脚本将改为安装自有资产，旧版同轮删除（禁止新旧共存，见 AGENTS.md）。
-# 本文件主体源自 ~/workspace/macos-gnome-skin/install.sh（2026-12-04 东京机真机验过）。
+# GlassGate install.sh —— 安装 GlassGate 自有全套（主题/图标/光标/壁纸）
+# 纯本地安装：不联网、不 clone 任何上游。资产全部来自本仓：
+#   gtk/GlassGate（GTK3/GTK4 + index.theme）、shell/GlassGate（GNOME Shell）、
+#   icons/GlassGate（freedesktop 图标主题）、cursors/GlassGate（Xcursor）、
+#   wallpapers/（自绘壁纸）。
+# 用法：bash scripts/install.sh [light|dark]   （默认 light）
+# 幂等：重复执行不报错；单步失败只提示，最后汇总。
+# 卸载：bash scripts/uninstall.sh
 # ============================================================
-# macOS 皮肤 for GNOME —— 一键安装（MacTahoe 新款 Tahoe 风，纯外观，不改系统功能）
-# 适用：Fedora Workstation 42/43（首选）、Ubuntu 24.04/25.10（GNOME 桌面）
-# 用法：bash install.sh 装浅色版
-# bash install.sh dark 装深色版
-# 生效：装完注销、重新登录一次
 set -u
 
 VARIANT="${1:-light}"
-if [ "$VARIANT" = "dark"]; then THEME="WhiteSur-Dark"; else THEME="WhiteSur-Light"; fi
-WORK="$(mktemp -d)"
-echo "==> 临时目录 $WORK ，皮肤版本：$THEME"
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+FAILURES=()
 
-# ---------- 1. 依赖 ----------
-echo "==> [1/6] 安装依赖"
-if command -v dnf >/dev/null 2>&1; then
-sudo dnf install -y git sassc glib2-devel libxml2 gnome-tweaks \
-gnome-shell-extension-user-theme gnome-shell-extension-dash-to-dock \
-gnome-shell-extension-blur-my-shell rsms-inter-fonts || true
-elif command -v apt >/dev/null 2>&1; then
-sudo apt update
-sudo apt install -y git sassc libglib2.0-dev-bin libxml2-utils gnome-tweaks \
-gnome-shell-extensions gnome-shell-extension-manager fonts-inter || true
-echo " Ubuntu 自带的 Ubuntu Dock 就是 Dash to Dock 的分支，下面的 Dock 设置对它同样生效，不用另装。"
+step() { echo "==> $*"; }
+warn() { echo "!! $*" >&2; FAILURES+=("$*"); }
+
+THEME_DIR="$HOME/.local/share/themes/GlassGate"
+ICON_DIR="$HOME/.local/share/icons/GlassGate"
+BG_DIR="$HOME/.local/share/backgrounds"
+
+# ---------- 1. 主题（GTK + Shell 合并目录） ----------
+step "[1/5] 安装主题到 $THEME_DIR"
+mkdir -p "$THEME_DIR" || warn "无法创建 $THEME_DIR"
+cp "$ROOT/gtk/GlassGate/index.theme" "$THEME_DIR/" || warn "index.theme 复制失败"
+rm -rf "$THEME_DIR/gtk-3.0" "$THEME_DIR/gtk-4.0" "$THEME_DIR/gnome-shell"
+cp -r "$ROOT/gtk/GlassGate/gtk-3.0" "$THEME_DIR/" || warn "gtk-3.0 复制失败"
+cp -r "$ROOT/gtk/GlassGate/gtk-4.0" "$THEME_DIR/" || warn "gtk-4.0 复制失败"
+cp -r "$ROOT/shell/GlassGate/gnome-shell" "$THEME_DIR/" || warn "gnome-shell 复制失败"
+
+# ---------- 2. 图标 + 光标（合并为一个图标主题目录） ----------
+step "[2/5] 安装图标与光标到 $ICON_DIR"
+rm -rf "$ICON_DIR"
+mkdir -p "$(dirname "$ICON_DIR")" || warn "无法创建图标目录"
+cp -r "$ROOT/icons/GlassGate" "$ICON_DIR" || warn "图标复制失败"
+cp -r "$ROOT/cursors/GlassGate/cursors" "$ICON_DIR/cursors" || warn "光标文件合并失败"
+cp "$ROOT/cursors/GlassGate/cursor.theme" "$ICON_DIR/" || warn "cursor.theme 合并失败"
+if command -v gtk-update-icon-cache >/dev/null 2>&1; then
+  gtk-update-icon-cache -f "$ICON_DIR" >/dev/null 2>&1 || warn "图标缓存刷新失败（不影响使用，登录后自动生成）"
+fi
+
+# ---------- 3. 壁纸 ----------
+step "[3/5] 安装壁纸到 $BG_DIR"
+mkdir -p "$BG_DIR" || warn "无法创建 $BG_DIR"
+cp "$ROOT/wallpapers/glassgate-dark.png" "$ROOT/wallpapers/glassgate-light.png" "$BG_DIR/" || warn "壁纸复制失败"
+if [ "$VARIANT" = "dark" ]; then WP="glassgate-dark.png"; else WP="glassgate-light.png"; fi
+
+# ---------- 4. gsettings ----------
+step "[4/5] 应用设置（gsettings）"
+if command -v gsettings >/dev/null 2>&1; then
+  gsettings set org.gnome.desktop.interface gtk-theme 'GlassGate' || warn "gtk-theme 设置失败"
+  gsettings set org.gnome.desktop.interface icon-theme 'GlassGate' || warn "icon-theme 设置失败"
+  gsettings set org.gnome.desktop.interface cursor-theme 'GlassGate' || warn "cursor-theme 设置失败"
+  gsettings set org.gnome.desktop.interface cursor-size 24 || warn "cursor-size 设置失败"
+  if [ "$VARIANT" = "dark" ]; then
+    gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark' || warn "color-scheme 设置失败"
+  else
+    gsettings set org.gnome.desktop.interface color-scheme 'prefer-light' || warn "color-scheme 设置失败"
+  fi
+  # 窗口按钮挪到左边（macOS 式：关闭/最小化/最大化在左上角）
+  gsettings set org.gnome.desktop.wm.preferences button-layout 'close,minimize,maximize:' || warn "button-layout 设置失败"
+  # 壁纸：浅/深都指向所选变体，保持一致
+  gsettings set org.gnome.desktop.background picture-uri "file://$BG_DIR/$WP" || warn "壁纸设置失败"
+  gsettings set org.gnome.desktop.background picture-uri-dark "file://$BG_DIR/$WP" || warn "壁纸（深色）设置失败"
+  # 字体：系统装有 Inter 才设置，不强装
+  if fc-list 2>/dev/null | grep -qi "Inter"; then
+    gsettings set org.gnome.desktop.interface font-name 'Inter 11' || warn "字体设置失败"
+    gsettings set org.gnome.desktop.interface document-font-name 'Inter 11' || warn "文档字体设置失败"
+  else
+    echo "    未检测到 Inter 字体，跳过字体设置（可自行安装 Inter 后重跑）"
+  fi
+  # Shell 主题：装了 User Themes 扩展才设
+  if gnome-extensions list 2>/dev/null | grep -qx "user-theme@gnome-shell-extensions.gcampax.github.com"; then
+    gnome-extensions enable "user-theme@gnome-shell-extensions.gcampax.github.com" 2>/dev/null || true
+    gsettings set org.gnome.shell.extensions.user-theme name 'GlassGate' || warn "Shell 主题设置失败"
+  else
+    echo "    未检测到 User Themes 扩展，跳过 Shell 主题设置（装上扩展后重跑本脚本即可）"
+  fi
+  # Dock：底部、居中、不拉满、自动隐藏（dash-to-dock 与 Ubuntu Dock 同 schema）
+  for schema in org.gnome.shell.extensions.dash-to-dock; do
+    if gsettings list-schemas 2>/dev/null | grep -qx "$schema"; then
+      gsettings set $schema dock-position 'BOTTOM' || true
+      gsettings set $schema extend-height false || true
+      gsettings set $schema dock-fixed false || true
+      gsettings set $schema autohide true || true
+      gsettings set $schema intellihide true || true
+      gsettings set $schema dash-max-icon-size 48 || true
+      gsettings set $schema show-trash false || true
+    fi
+  done
 else
-echo "!! 只支持 dnf / apt 系发行版" >&2; exit 1
+  warn "未找到 gsettings，跳过设置应用（文件已装好，可手动选用 GlassGate）"
 fi
 
-# ---------- 2. WhiteSur 主题（GTK + Shell） ----------
-echo "==> [2/6] 安装 MacTahoe 主题"
-git clone --depth=1 https://github.com/vinceliuice/MacTahoe-gtk-theme.git "$WORK/gtk" || exit 1
-( cd "$WORK/gtk" &&./install.sh -c Light Dark >/dev/null) || exit 1
-
-# ---------- 3. 图标 + 光标 ----------
-echo "==> [3/6] 安装 MacTahoe 图标与 WhiteSur 光标"
-git clone --depth=1 https://github.com/vinceliuice/MacTahoe-icon-theme.git "$WORK/icons" || exit 1
-( cd "$WORK/icons" &&./install.sh >/dev/null) || true
-git clone --depth=1 https://github.com/vinceliuice/WhiteSur-cursors.git "$WORK/cursors" || exit 1
-( cd "$WORK/cursors" && sudo./install.sh >/dev/null) || true
-
-# ---------- 4. 启用扩展 ----------
-echo "==> [4/6] 启用扩展（用户主题 / Dock / 毛玻璃）"
-EXTS=()
-for u in user-theme@gnome-shell-extensions.gcampax.github.com \
-dash-to-dock@micxgx.gmail.com \
-ubuntu-dock@ubuntu.com \
-blur-my-shell@aunetx; do
-if gnome-extensions list 2>/dev/null | grep -qx "$u"; then
-gnome-extensions enable "$u" 2>/dev/null && EXTS+=("$u")
+# ---------- 5. 汇总 ----------
+step "[5/5] 完成"
+if [ "${#FAILURES[@]}" -gt 0 ]; then
+  echo "以下步骤有问题（其余已装好）："
+  printf '  - %s\n' "${FAILURES[@]}"
+else
+  echo "GlassGate 全套安装完成。"
 fi
-done
-echo " 已启用：${EXTS[*]:-无（重登后用扩展管理器手动开）}"
-
-# ---------- 5. 外观设置 ----------
-echo "==> [5/6] 应用外观设置"
-gsettings set org.gnome.desktop.interface gtk-theme "$THEME"
-gsettings set org.gnome.desktop.interface icon-theme 'MacTahoe'
-gsettings set org.gnome.desktop.interface cursor-theme 'WhiteSur-cursors'
-gsettings set org.gnome.desktop.interface font-name 'Inter 11'
-gsettings set org.gnome.desktop.interface document-font-name 'Inter 11'
-# 窗口按钮挪到左边（macOS 式：关闭/最小化/最大化在左上角）
-gsettings set org.gnome.desktop.wm.preferences button-layout 'close,minimize,maximize:'
-# Shell 主题走 WhiteSur
-gsettings set org.gnome.shell.extensions.user-theme name "$THEME" 2>/dev/null || true
-# Dock：底部、居中、不拉满、自动隐藏
-gsettings set org.gnome.shell.extensions.dash-to-dock dock-position 'BOTTOM'
-gsettings set org.gnome.shell.extensions.dash-to-dock extend-height false
-gsettings set org.gnome.shell.extensions.dash-to-dock dock-fixed false
-gsettings set org.gnome.shell.extensions.dash-to-dock autohide true
-gsettings set org.gnome.shell.extensions.dash-to-dock intellihide true
-gsettings set org.gnome.shell.extensions.dash-to-dock dash-max-icon-size 48
-gsettings set org.gnome.shell.extensions.dash-to-dock show-trash false
-# 壁纸：WhiteSur 自带的 macOS 风壁纸（找到就设）
-WP="$(ls /usr/share/backgrounds/MacTahoe/*.jpg /usr/share/backgrounds/WhiteSur/*.jpg 2>/dev/null | head -1 || true)"
-if [ -n "${WP:-}"]; then
-gsettings set org.gnome.desktop.background picture-uri "file://$WP"
-gsettings set org.gnome.desktop.background picture-uri-dark "file://$WP"
-fi
-
-# ---------- 6. 收尾 ----------
-echo "==> [6/6] 完成"
-rm -rf "$WORK"
-cat <<'EOF'
-
-装好了！请一次，全部生效。
-
-想再像一点（可选）：
-- 字体换 Apple 官方 SF Pro：developer.apple.com/fonts 下载后装到 ~/.local/share/fonts
-- 微调入口：「优化（GNOME Tweaks）」和「扩展管理器」
-
-一键还原：
-gsettings set org.gnome.desktop.interface gtk-theme 'Adwaita'
-gsettings set org.gnome.desktop.interface icon-theme 'Adwaita'
-gsettings set org.gnome.desktop.wm.preferences button-layout ':minimize,maximize,close'
-EOF
+echo "请注销并重新登录一次，使 Shell 主题与光标完全生效。"
+echo "卸载：bash scripts/uninstall.sh"

@@ -388,14 +388,19 @@ headerbar entry, .titlebar entry { background-color: #FFFFFF; border-radius: 6px
 headerbar separator, .titlebar separator { background-color: transparent; }
 
 /* ---- Window controls: traffic lights (token group titlebutton.*) ----
-   Geometry: each button box is a 20px hot area, but the visible disc
-   is painted by a centered radial-gradient of titlebutton.size
-   (12px) diameter over a 1px darker ring (titlebutton.ring), so the
-   visual circle stays exactly token-sized while the hot area is a
-   little larger. Buttons sit adjacent with no extra margin, giving a
-   20px pitch = 12px disc + titlebutton.spacing (8px) of clear space;
-   the first disc's left edge lands at headerbar padding 8px +
-   (20-12)/2 = 12px from the window edge (the token's left offset).
+   Implementation note (Part 6 fallback, 2026-12-05): the discs were
+   originally painted with radial-gradient background-images (Part 2);
+   on the Tokyo GNOME 46 runtime the GTK CSS parser did not render
+   those gradients -- the buttons fell back to grey default discs with
+   always-visible glyphs. The discs are therefore painted SOLID now:
+   the button box itself is constrained to titlebutton.size (12px)
+   with border-radius 999px and a background-color fill; the 1px ring
+   (titlebutton.ring) is an inset box-shadow. Token values are
+   unchanged -- only the painting technique changed.
+   Geometry: 12px disc + 4px side margins gives a 20px pitch, i.e.
+   titlebutton.spacing (8px) of clear space between discs; the first
+   disc's left edge lands at headerbar padding 8px + 4px margin =
+   12px from the window edge (the token's left offset).
    Resting state shows plain colored discs only: the symbolic glyph
    image is transparent and the button foreground (which tints the
    symbolic icon) is transparent too.
@@ -412,10 +417,10 @@ headerbar separator, .titlebar separator { background-color: transparent; }
    Backdrop: all three discs switch to the inactive grey token and
    glyphs stay hidden, including under container hover. */
 button.titlebutton {
-  min-width: 20px;
-  min-height: 20px;
+  min-width: 12px;
+  min-height: 12px;
   padding: 0;
-  margin: 0;
+  margin: 0 4px;
   border: none;
   border-radius: 999px; /* structural: circular window controls */
   background-color: transparent;
@@ -423,18 +428,17 @@ button.titlebutton {
   box-shadow: none;
   color: transparent;
 }
-button.titlebutton:hover, button.titlebutton:active { background-color: transparent; }
 button.titlebutton image { opacity: 0; }
 
-button.titlebutton.close { background-image: radial-gradient(circle, #FF5F57 6px, transparent 6px), radial-gradient(circle, rgba(0,0,0,0.18) 7px, transparent 7px); }
-button.titlebutton.close:hover { background-image: radial-gradient(circle, #D9514A 6px, transparent 6px), radial-gradient(circle, rgba(0,0,0,0.18) 7px, transparent 7px); } /* titlebutton.close.hover */
-button.titlebutton.close:active { background-image: radial-gradient(circle, #B8453F 6px, transparent 6px), radial-gradient(circle, rgba(0,0,0,0.18) 7px, transparent 7px); } /* titlebutton.close.pressed */
-button.titlebutton.minimize { background-image: radial-gradient(circle, #FEBC2E 6px, transparent 6px), radial-gradient(circle, rgba(0,0,0,0.18) 7px, transparent 7px); }
-button.titlebutton.minimize:hover { background-image: radial-gradient(circle, #D8A027 6px, transparent 6px), radial-gradient(circle, rgba(0,0,0,0.18) 7px, transparent 7px); } /* titlebutton.minimize.hover */
-button.titlebutton.minimize:active { background-image: radial-gradient(circle, #B88821 6px, transparent 6px), radial-gradient(circle, rgba(0,0,0,0.18) 7px, transparent 7px); } /* titlebutton.minimize.pressed */
-button.titlebutton.maximize { background-image: radial-gradient(circle, #28C840 6px, transparent 6px), radial-gradient(circle, rgba(0,0,0,0.18) 7px, transparent 7px); }
-button.titlebutton.maximize:hover { background-image: radial-gradient(circle, #22AA36 6px, transparent 6px), radial-gradient(circle, rgba(0,0,0,0.18) 7px, transparent 7px); } /* titlebutton.maximize.hover */
-button.titlebutton.maximize:active { background-image: radial-gradient(circle, #1D902E 6px, transparent 6px), radial-gradient(circle, rgba(0,0,0,0.18) 7px, transparent 7px); } /* titlebutton.maximize.pressed */
+button.titlebutton.close { background-color: #FF5F57; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.18); } /* titlebutton.close + titlebutton.ring */
+button.titlebutton.close:hover { background-color: #D9514A; } /* titlebutton.close.hover */
+button.titlebutton.close:active { background-color: #B8453F; } /* titlebutton.close.pressed */
+button.titlebutton.minimize { background-color: #FEBC2E; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.18); } /* titlebutton.minimize + titlebutton.ring */
+button.titlebutton.minimize:hover { background-color: #D8A027; } /* titlebutton.minimize.hover */
+button.titlebutton.minimize:active { background-color: #B88821; } /* titlebutton.minimize.pressed */
+button.titlebutton.maximize { background-color: #28C840; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.18); } /* titlebutton.maximize + titlebutton.ring */
+button.titlebutton.maximize:hover { background-color: #22AA36; } /* titlebutton.maximize.hover */
+button.titlebutton.maximize:active { background-color: #1D902E; } /* titlebutton.maximize.pressed */
 
 headerbar:hover button.titlebutton, .titlebar:hover button.titlebutton,
 windowcontrols:hover button.titlebutton {
@@ -449,7 +453,7 @@ headerbar:backdrop button.titlebutton.maximize,
 .titlebar:backdrop button.titlebutton.maximize,
 button.titlebutton.close:backdrop, button.titlebutton.minimize:backdrop,
 button.titlebutton.maximize:backdrop {
-  background-image: radial-gradient(circle, #D6D6D6 6px, transparent 6px), radial-gradient(circle, rgba(0,0,0,0.12) 7px, transparent 7px); /* titlebutton.inactive.light */
+  background-color: #D6D6D6; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.12); /* titlebutton.inactive.light */
   color: transparent;
 }
 headerbar:backdrop button.titlebutton image, .titlebar:backdrop button.titlebutton image,

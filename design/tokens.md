@@ -198,3 +198,8 @@
 已归并回令牌的旧值（不再登记、CSS 中已清除）：#3395FF（hover 蓝）→
 `color.accent.top` #5AC8FA；#0070E0（active 蓝）→ `color.accent` #0A84FF；
 #FF6961（hover 红）→ `color.danger` #FF453A。
+
+> 实现手法注记（Part 6 兜底，2026-12-05）：信号灯圆盘原由径向渐变（radial-gradient）绘制（Part 2），
+> 东京 GNOME 46 运行时实测 GTK 解析器不渲染该渐变、钮面回落为灰色默认盘且符号常驻。
+> 已改实心圆实现：按钮盒约束到 `titlebutton.size` 12px + border-radius 999px + background-color 实填，
+> `titlebutton.ring` 改用 inset box-shadow；本组令牌值全部不变，仅绘画手法变更。四份 GTK CSS 注释中同步注明。

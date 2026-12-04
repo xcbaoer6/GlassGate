@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+<defs>
+<linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#FFFFFF"/>
+<stop offset="0.45" stop-color="#F4F7FC"/>
+<stop offset="1" stop-color="#D9E2F0"/>
+</linearGradient>
+<linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#FFFFFF" stop-opacity="0.55"/>
+<stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+</linearGradient>
+</defs>
+<g transform="translate(0 0) scale(0.82)"><path d="M48 8 L48 188 L90 148 L118 224 L144 212 L116 134 L180 134 Z" fill="url(#glass)" stroke="#0B1026" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><path d="M58 22 L58 120 L168 120 L112 128 L86 132 Z" fill="url(#gloss)" stroke="none"/></g><circle cx="182" cy="182" r="46" fill="#FFFFFF" stroke="#0B1026" stroke-width="9"/><path d="M162 162 h40 M162 182 h40 M162 202 h26" stroke="#0B1026" stroke-width="10" stroke-linecap="round"/></svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+<defs>
+<linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#FFFFFF"/>
+<stop offset="0.45" stop-color="#F4F7FC"/>
+<stop offset="1" stop-color="#D9E2F0"/>
+</linearGradient>
+<linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#FFFFFF" stop-opacity="0.55"/>
+<stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+</linearGradient>
+</defs>
+<g id="spinner"><circle cx="128.0" cy="54.0" r="17" fill="#0A84FF" opacity="1.00"/><circle cx="180.3" cy="75.7" r="17" fill="#0B1026" opacity="0.89"/><circle cx="202.0" cy="128.0" r="17" fill="#0B1026" opacity="0.78"/><circle cx="180.3" cy="180.3" r="17" fill="#0B1026" opacity="0.67"/><circle cx="128.0" cy="202.0" r="17" fill="#0B1026" opacity="0.56"/><circle cx="75.7" cy="180.3" r="17" fill="#0B1026" opacity="0.45"/><circle cx="54.0" cy="128.0" r="17" fill="#0B1026" opacity="0.34"/><circle cx="75.7" cy="75.7" r="17" fill="#0B1026" opacity="0.23"/></g></svg>

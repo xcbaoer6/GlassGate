@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+<defs>
+<linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#FFFFFF"/>
+<stop offset="0.45" stop-color="#F4F7FC"/>
+<stop offset="1" stop-color="#D9E2F0"/>
+</linearGradient>
+<linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#FFFFFF" stop-opacity="0.55"/>
+<stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+</linearGradient>
+</defs>
+<rect x="62" y="58" width="30" height="74" rx="15" fill="url(#glass)" stroke="#0B1026" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><rect x="100" y="38" width="30" height="94" rx="15" fill="url(#glass)" stroke="#0B1026" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><rect x="138" y="48" width="30" height="86" rx="15" fill="url(#glass)" stroke="#0B1026" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><rect x="176" y="66" width="30" height="68" rx="15" fill="url(#glass)" stroke="#0B1026" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><path d="M58 128 Q54 210 96 232 Q128 246 162 232 Q206 214 202 140 L202 128 L58 128 Z" fill="url(#glass)" stroke="#0B1026" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/></svg>

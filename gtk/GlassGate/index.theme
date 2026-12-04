@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=GlassGate
+Comment=GlassGate GNOME theme (macOS 27 Golden Gate style language, self-drawn assets)
+Encoding=UTF-8
+
+[X-GNOME-Metatheme]
+GtkTheme=GlassGate
+IconTheme=GlassGate
+CursorTheme=GlassGate
+CursorSize=24
